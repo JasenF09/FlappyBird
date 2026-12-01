@@ -14,6 +14,9 @@ namespace FlappyBird
             _graphics = new GraphicsDeviceManager(this);
             Content.RootDirectory = "Content";
             IsMouseVisible = true;
+
+            _graphics.PreferredBackBufferWidth = 480; // Set the desired width
+            _graphics.PreferredBackBufferHeight = 720; // Set the desired height
         }
 
         protected override void Initialize()
