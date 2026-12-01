@@ -18,8 +18,8 @@ namespace FlappyBird
             Content.RootDirectory = "Content";
             IsMouseVisible = true;
 
-            _graphics.PreferredBackBufferWidth = 480; // Set the desired width
-            _graphics.PreferredBackBufferHeight = 720; // Set the desired height
+            _graphics.PreferredBackBufferWidth = _screenWidth;
+            _graphics.PreferredBackBufferHeight = _screenHeight;
         }
 
         protected override void Initialize()
