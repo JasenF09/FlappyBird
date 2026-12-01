@@ -9,8 +9,8 @@ namespace FlappyBird
         private GraphicsDeviceManager _graphics;
         private SpriteBatch _spriteBatch;
         private Background _background;
-        private int _screenWidth = 480;
-        private int _screenHeight = 720;
+        private const int _screenWidth = 480;
+        private const int _screenHeight = 720;
 
         public Game1()
         {
