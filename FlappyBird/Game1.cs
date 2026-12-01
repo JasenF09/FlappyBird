@@ -9,9 +9,6 @@ namespace FlappyBird
         private GraphicsDeviceManager _graphics;
         private SpriteBatch _spriteBatch;
         private Background _background;
-        private int _screenWidth = 480;
-        private int _screenHeight = 720;
-        private Background _background;
         private const int _screenWidth = 480;
         private const int _screenHeight = 720;
 
@@ -23,8 +20,6 @@ namespace FlappyBird
 
             _graphics.PreferredBackBufferWidth = _screenWidth;
             _graphics.PreferredBackBufferHeight = _screenHeight;
-            _graphics.PreferredBackBufferWidth = _screenWidth; // Set the desired width
-            _graphics.PreferredBackBufferHeight = _screenHeight; // Set the desired height
         }
 
         protected override void Initialize()
