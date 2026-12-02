@@ -17,8 +17,10 @@ namespace FlappyBird
             Playing,
             GameOver
         }
+        private GameState _state = GameState.Ready;
+        private KeyboardState _previousKeys;
 
-        public static class settings
+        public static class Settings
         {
             public static int ScreenWidth = 480;
             public static int ScreenHeight = 720;
@@ -56,8 +58,32 @@ namespace FlappyBird
             if (GamePad.GetState(PlayerIndex.One).Buttons.Back == ButtonState.Pressed || Keyboard.GetState().IsKeyDown(Keys.Escape))
                 Exit();
 
+            KeyboardState keys = Keyboard.GetState();
+            float dt = (float)gameTime.ElapsedGameTime.TotalSeconds;
+            bool flapPressed = keys.IsKeyDown(Keys.Space) && !_previousKeys.IsKeyDown(Keys.Space);
+
+            if (_state == GameState.Ready && flapPressed)
+            {
+                _state = GameState.Playing;
+            }
+
+            else if (_state == GameState.Playing)
+            {
+                _background.Update(gameTime, _screenWidth);
+
+                // Update game logic here
+
+            }
+
+            else if (_state == GameState.GameOver && flapPressed)
+            {
+                _state = GameState.Ready;
+                // Reset game state here
+            }
+
             // TODO: Add your update logic here
 
+            _previousKeys = keys;
             base.Update(gameTime);
         }
 
