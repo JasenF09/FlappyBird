@@ -60,7 +60,7 @@ namespace FlappyBird
             if (GamePad.GetState(PlayerIndex.One).Buttons.Back == ButtonState.Pressed || Keyboard.GetState().IsKeyDown(Keys.Escape))
                 Exit();
 
-            // Flap once per press (space or left click), not every frame it's held
+            // Flap once per press
             KeyboardState keyboard = Keyboard.GetState();
             MouseState mouse = Mouse.GetState();
             bool spacePressed = keyboard.IsKeyDown(Keys.Space) && _previousKeyboard.IsKeyUp(Keys.Space);

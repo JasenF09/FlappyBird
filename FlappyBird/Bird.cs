@@ -3,10 +3,9 @@ using Microsoft.Xna.Framework.Graphics;
 
 namespace FlappyBird
 {
-    // The bird never moves left or right: the world scrolls past it.
     internal class Bird
     {
-        // Sprite sheet: 4 frames side by side, each 48 x 34 (up, middle, down, middle).
+        // Sprite sheet
         private const int FrameWidth = 48;
         private const int FrameHeight = 34;
         private const int FrameCount = 4;
@@ -16,12 +15,12 @@ namespace FlappyBird
         private const float FlapSpeed = -400f;       // px/s, negative = upwards
         private const float MaxFallSpeed = 600f;     // terminal velocity
 
-        // Tilt: nose up while rising, nose down while falling.
+        // Tilt
         private const float MaxTiltUp = -25f;        // degrees
         private const float MaxTiltDown = 90f;       // degrees
         private const float TiltPerSpeed = 0.15f;    // degrees per px/s
 
-        // Hitbox is a little smaller than the sprite, which feels fairer.
+        // Hitbox scaling
         private const int HitboxInset = 4;
 
         private readonly Texture2D _sheet;
@@ -53,7 +52,6 @@ namespace FlappyBird
         public void Flap()
         {
             // A flap replaces the current speed rather than adding to it,
-            // so every flap feels the same however fast you were falling.
             _velocityY = FlapSpeed;
         }
 
@@ -78,7 +76,6 @@ namespace FlappyBird
             }
         }
 
-        // _position is the centre, so step back half the size to get the top-left.
         public Rectangle Bounds => new Rectangle(
             (int)(_position.X - FrameWidth / 2f) + HitboxInset,
             (int)(_position.Y - FrameHeight / 2f) + HitboxInset,
