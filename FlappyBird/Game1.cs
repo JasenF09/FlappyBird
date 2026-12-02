@@ -8,12 +8,30 @@ namespace FlappyBird
     {
         private GraphicsDeviceManager _graphics;
         private SpriteBatch _spriteBatch;
+        private const int _screenWidth = 480;
+        private const int _screenHeight = 720;
+        public enum GameState
+        {
+            Ready,
+            Playing,
+            GameOver
+        }
 
+        public static class Settings
+        {
+            public static int ScreenWidth = 480;
+            public static int ScreenHeight = 720;
+            public const int GroundHeight = 112;
+            public const float ScrollSpeed = 100f;
+        }
         public Game1()
         {
             _graphics = new GraphicsDeviceManager(this);
             Content.RootDirectory = "Content";
             IsMouseVisible = true;
+
+            _graphics.PreferredBackBufferWidth = _screenWidth;
+            _graphics.PreferredBackBufferHeight = _screenHeight;
         }
 
         protected override void Initialize()
@@ -43,8 +61,9 @@ namespace FlappyBird
         protected override void Draw(GameTime gameTime)
         {
             GraphicsDevice.Clear(Color.CornflowerBlue);
-
+            _spriteBatch.Begin();
             // TODO: Add your drawing code here
+            _spriteBatch.End();
 
             base.Draw(gameTime);
         }
