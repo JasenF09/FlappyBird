@@ -8,7 +8,20 @@ namespace FlappyBird
     {
         private GraphicsDeviceManager _graphics;
         private SpriteBatch _spriteBatch;
+        public enum GameState
+        {
+            Ready,
+            Playing,
+            GameOver
+        }
 
+        public static class settings
+        {
+            public static int ScreenWidth = 480;
+            public static int ScreenHeight = 720;
+            public const int GroundHeight = 112;
+            public const float ScrollSpeed = 100f;
+        }
         public Game1()
         {
             _graphics = new GraphicsDeviceManager(this);
