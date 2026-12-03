@@ -1,6 +1,8 @@
 ﻿using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Microsoft.Xna.Framework.Input;
+using Microsoft.Xna.Framework.Audio;
+using System.Threading;
 
 namespace FlappyBird
 {
@@ -9,6 +11,11 @@ namespace FlappyBird
         private GraphicsDeviceManager _graphics;
         private SpriteBatch _spriteBatch;
         private Background _background;
+        private ScoreManager _scoreManager;
+        private SpriteFont _font;
+        private SoundManager _soundManager = new SoundManager();
+        private SoundEffect _soundManagerDie;
+        private SoundEffect _soundManagerFlap;
         private const int _screenWidth = 480;
         private const int _screenHeight = 720;
 
@@ -32,7 +39,11 @@ namespace FlappyBird
         protected override void LoadContent()
         {
             _spriteBatch = new SpriteBatch(GraphicsDevice);
+            _scoreManager = new ScoreManager();
             _background = new Background(Content.Load<Texture2D>("Sky"), 50f);
+            _font = Content.Load<SpriteFont>("MyFont");
+            _soundManagerDie = Content.Load<SoundEffect>("BirdDie");
+            _soundManagerFlap = Content.Load<SoundEffect>("BirdFlap");
 
             // TODO: use this.Content to load your game content here
         }
@@ -42,8 +53,10 @@ namespace FlappyBird
             _background.Update(gameTime, _screenWidth);
             if (GamePad.GetState(PlayerIndex.One).Buttons.Back == ButtonState.Pressed || Keyboard.GetState().IsKeyDown(Keys.Escape))
                 Exit();
-
             // TODO: Add your update logic here
+
+            _soundManager.PlayBirdDeathSound(true, _soundManagerDie);
+            _soundManager.PlayBirdFlapSound(true, _soundManagerFlap);
 
             base.Update(gameTime);
         }
@@ -53,6 +66,8 @@ namespace FlappyBird
             GraphicsDevice.Clear(Color.CornflowerBlue);
             _spriteBatch.Begin();
             _background.Draw(_spriteBatch, _screenWidth, _screenHeight);
+            _spriteBatch.DrawString(_font, "Score: " + _scoreManager.GetScore(), new Vector2(10, 10), Color.Black);
+            _spriteBatch.DrawString(_font, "High Score: " + _scoreManager.GetHighScore(), new Vector2(10, 40), Color.Black);
             // TODO: Add your drawing code here
             _spriteBatch.End();
 
