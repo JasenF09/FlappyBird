@@ -1,11 +1,22 @@
 ﻿using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Microsoft.Xna.Framework.Input;
+using System.IO.Pipelines;
+using System.Net.Mime;
+using Microsoft.Xna.Framework.Media;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using static System.Runtime.InteropServices.JavaScript.JSType;
 
 namespace FlappyBird
 {
     public class Game1 : Game
     {
+        Texture2D _pipeSpriteMap;
+        PipeManager _pipeManager;
         private GraphicsDeviceManager _graphics;
         private SpriteBatch _spriteBatch;
         private const int _screenWidth = 480;
@@ -44,25 +55,29 @@ namespace FlappyBird
         protected override void LoadContent()
         {
             _spriteBatch = new SpriteBatch(GraphicsDevice);
-
+            _pipeSpriteMap = Content.Load<Texture2D>("Pipe");
+            _pipeManager = new PipeManager(_graphics, _pipeSpriteMap);
+            _pipeManager.SpawnPipe();
             // TODO: use this.Content to load your game content here
         }
 
         protected override void Update(GameTime gameTime)
         {
+            float deltaTime = (float)gameTime.ElapsedGameTime.TotalSeconds;
             if (GamePad.GetState(PlayerIndex.One).Buttons.Back == ButtonState.Pressed || Keyboard.GetState().IsKeyDown(Keys.Escape))
                 Exit();
 
             // TODO: Add your update logic here
 
+            _pipeManager.Update(deltaTime);
             base.Update(gameTime);
         }
 
         protected override void Draw(GameTime gameTime)
         {
             GraphicsDevice.Clear(Color.CornflowerBlue);
-            _spriteBatch.Begin();
-            // TODO: Add your drawing code here
+            _spriteBatch.Begin(samplerState: SamplerState.PointClamp);
+            _pipeManager.Draw(_spriteBatch);
             _spriteBatch.End();
 
             base.Draw(gameTime);
