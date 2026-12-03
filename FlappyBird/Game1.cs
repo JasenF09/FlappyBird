@@ -21,7 +21,7 @@ namespace FlappyBird
             GameOver
         }
 
-        public static class settings
+        public static class Settings
         {
             public static int ScreenWidth = 480;
             public static int ScreenHeight = 720;
@@ -34,8 +34,8 @@ namespace FlappyBird
             Content.RootDirectory = "Content";
             IsMouseVisible = true;
 
-            _graphics.PreferredBackBufferWidth = _screenWidth;
-            _graphics.PreferredBackBufferHeight = _screenHeight;
+            _graphics.PreferredBackBufferWidth = Settings.ScreenWidth;
+            _graphics.PreferredBackBufferHeight = Settings.ScreenHeight;
         }
 
         protected override void Initialize()
