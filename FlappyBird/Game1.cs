@@ -3,6 +3,7 @@ using Microsoft.Xna.Framework.Graphics;
 using Microsoft.Xna.Framework.Input;
 using Microsoft.Xna.Framework.Audio;
 using System.Threading;
+using System.Runtime.CompilerServices;
 
 namespace FlappyBird
 {
@@ -54,13 +55,9 @@ namespace FlappyBird
             if (GamePad.GetState(PlayerIndex.One).Buttons.Back == ButtonState.Pressed || Keyboard.GetState().IsKeyDown(Keys.Escape))
                 Exit();
             // TODO: Add your update logic here
-
-            _soundManager.PlayBirdDeathSound(true, _soundManagerDie);
-            _soundManager.PlayBirdFlapSound(true, _soundManagerFlap);
-
-            base.Update(gameTime);
+            _soundManager.PlayBirdDeathSound(_soundManagerDie);
+            _soundManager.PlayBirdFlapSound(_soundManagerFlap);
         }
-
         protected override void Draw(GameTime gameTime)
         {
             GraphicsDevice.Clear(Color.CornflowerBlue);

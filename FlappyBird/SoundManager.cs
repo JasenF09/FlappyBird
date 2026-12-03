@@ -8,20 +8,14 @@ namespace FlappyBird
 {
     internal class SoundManager
     {
-        public void PlayBirdDeathSound(bool birdDeath, SoundEffect die)
+        public void PlayBirdDeathSound(SoundEffect die)
         {
-            if (birdDeath)
-            {
-                die.Play();
-            }
+            die.Play();
         }
 
-        public void PlayBirdFlapSound(bool birdJump, SoundEffect flap)
+        public void PlayBirdFlapSound(SoundEffect flap)
         {
-            if (birdJump)
-            {
-                flap.Play();
-            }
+            flap.Play();
         }
     }
 }
