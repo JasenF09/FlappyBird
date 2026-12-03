@@ -24,19 +24,25 @@ namespace FlappyBird
         private const int Width = 80;
         private const int GapSize = 170;
         private float _speed;
-        SpriteEffects _spriteEffects;
         GraphicsDeviceManager _graphics;
         public Pipe()
         { }
 
-        public Pipe(Texture2D texture, float speed, GraphicsDeviceManager graphics, int gapTop, float gap)
+        public Pipe(Texture2D texture, float speed, GraphicsDeviceManager graphics, int gapTop, float gap, float spawnX = 0f)
         {
             _texture = texture;
             _speed = speed;
             _graphics = graphics;
             _gap = gap;
             _gapTop = gapTop;
+            _position = new Vector2(spawnX, 0); // Initialize position
         }
+
+        private const float Scale = 2f;
+        private const int TileSize = 32 * (int)Scale; // 64px on screen
+
+        public float X => _position.X;
+        public bool IsOffScreen => _position.X + TileSize < 0;
 
         public void Update(float deltaTime)
         {
@@ -45,24 +51,25 @@ namespace FlappyBird
 
         public void Draw(SpriteBatch spriteBatch)
         {
-            {
-                //Head
-                spriteBatch.Draw(_texture, new Vector2(_position.X, _position.Y), _head, Color.White, (float)(100 * (Math.PI / 100)), Vector2.Zero, 2f, _spriteEffects, 0f);
-                spriteBatch.Draw(_texture, new Vector2(_position.X - 64, _position.Y + _gap), _head, Color.White, 0f, Vector2.Zero, 2f, SpriteEffects.FlipHorizontally, 0f);
+            float gapBottom = _gapTop + _gap;
+            int screenHeight = _graphics.PreferredBackBufferHeight;
 
-                //Body
-                int _bodyAmount;
-                _bodyAmount = (int)(_gapTop / 32);
-                for (int i = 0; i < _bodyAmount; i++)
-                {
-                    spriteBatch.Draw(_texture, new Vector2(_position.X, _position.Y - (32 * i) - 64), _body, Color.White, (float)(100 * (Math.PI / 100)), Vector2.Zero, 2f, _spriteEffects, 0f);
-                }
-                _bodyAmount = (int)((_graphics.PreferredBackBufferHeight - (_position.Y + _gap * 32)) / 32);
-                for (int i = 0; i < _bodyAmount; i++)
-                {
-                    spriteBatch.Draw(_texture, new Vector2(_position.X - 64, _position.Y + _gap + 64 + (64 * i)), _body, Color.White, 0f, Vector2.Zero, 2f, SpriteEffects.FlipHorizontally, 0f);
-                }
-            }//let me oush
+            // Top pipe: head flipped upside down so its lip sits on the top edge of the gap
+            float topHeadY = _gapTop - TileSize;
+            spriteBatch.Draw(_texture, new Vector2(_position.X, topHeadY), _head, Color.White, 0f, Vector2.Zero, Scale, SpriteEffects.FlipVertically, 0f);
+            // Top body: stack upward from the head until off the top of the screen
+            for (float y = topHeadY - TileSize; y > -TileSize; y -= TileSize)
+            {
+                spriteBatch.Draw(_texture, new Vector2(_position.X, y), _body, Color.White, 0f, Vector2.Zero, Scale, SpriteEffects.None, 0f);
+            }
+
+            // Bottom pipe: head upright with its lip on the bottom edge of the gap
+            spriteBatch.Draw(_texture, new Vector2(_position.X, gapBottom), _head, Color.White, 0f, Vector2.Zero, Scale, SpriteEffects.None, 0f);
+            // Bottom body: stack downward until off the bottom of the screen
+            for (float y = gapBottom + TileSize; y < screenHeight; y += TileSize)
+            {
+                spriteBatch.Draw(_texture, new Vector2(_position.X, y), _body, Color.White, 0f, Vector2.Zero, Scale, SpriteEffects.None, 0f);
+            }
         }
     }
 }
