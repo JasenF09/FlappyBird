@@ -1,6 +1,7 @@
 ﻿using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Microsoft.Xna.Framework.Input;
+using System.Collections.Generic;
 
 namespace FlappyBird
 {
@@ -10,14 +11,15 @@ namespace FlappyBird
         private SpriteBatch _spriteBatch;
         private Background _background;
         private const int _screenWidth = 480;
-        private const int _screenHeight = 720;
+        private const int _screenHeight = 750;
+
         public enum GameState
         {
             Ready,
             Playing,
             GameOver
         }
-        private GameState _state = GameState.Ready;
+        private GameState _state = GameState.Playing;
         private KeyboardState _previousKeys;
 
         public static class Settings
@@ -48,7 +50,6 @@ namespace FlappyBird
         {
             _spriteBatch = new SpriteBatch(GraphicsDevice);
             _background = new Background(Content.Load<Texture2D>("Sky"), 50f);
-
             // TODO: use this.Content to load your game content here
         }
 
@@ -81,6 +82,7 @@ namespace FlappyBird
                 // Reset game state here
             }
 
+
             // TODO: Add your update logic here
 
             _previousKeys = keys;
@@ -91,7 +93,15 @@ namespace FlappyBird
         {
             GraphicsDevice.Clear(Color.CornflowerBlue);
             _spriteBatch.Begin();
-            _background.Draw(_spriteBatch, _screenWidth, _screenHeight);
+            if (_state == GameState.Playing)
+            {
+                _background.Draw(_spriteBatch, _screenWidth, _screenHeight);
+            }
+            if (_state == GameState.GameOver)
+            {
+                //_GameOverScreen.Draw(_spriteBatch, _screenWidth, _screenHeight);
+            }
+
             // TODO: Add your drawing code here
             _spriteBatch.End();
 
