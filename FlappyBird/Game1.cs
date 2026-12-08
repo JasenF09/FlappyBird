@@ -95,12 +95,12 @@ namespace FlappyBird
             GraphicsDevice.Clear(Color.CornflowerBlue);
             _spriteBatch.Begin();
             _background.Draw(_spriteBatch, _screenWidth, _screenHeight);
-            _spriteBatch.DrawString(_font, "Score: " + _scoreManager.GetScore(), new Vector2(10, 10), Color.Black);
-            _spriteBatch.DrawString(_font, "High Score: " + _scoreManager.GetHighScore(), new Vector2(10, 40), Color.Black);
             // TODO: Add your drawing code here
             _spriteBatch.End();
             _spriteBatch.Begin(samplerState: SamplerState.PointClamp);
             _pipeManager.Draw(_spriteBatch);
+            _spriteBatch.DrawString(_font, "Score: " + _scoreManager.GetScore(), new Vector2(10, 10), Color.Black);
+            _spriteBatch.DrawString(_font, "High Score: " + _scoreManager.GetHighScore(), new Vector2(10, 40), Color.Black);
             _spriteBatch.End();
 
             base.Draw(gameTime);
