@@ -1,13 +1,32 @@
 ﻿using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Microsoft.Xna.Framework.Input;
+using System.IO.Pipelines;
+using System.Net.Mime;
+using Microsoft.Xna.Framework.Media;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using static System.Runtime.InteropServices.JavaScript.JSType;
 
 namespace FlappyBird
 {
     public class Game1 : Game
     {
+        Texture2D _pipeSpriteMap;
+        PipeManager _pipeManager;
         private GraphicsDeviceManager _graphics;
         private SpriteBatch _spriteBatch;
+        private const int _screenWidth = 480;
+        private const int _screenHeight = 720;
+        public enum GameState
+        {
+            Ready,
+            Playing,
+            GameOver
+        }
         private Background _background;
         private Bird _bird;
         private PipeManager _pipeManager;
@@ -52,6 +71,9 @@ namespace FlappyBird
         protected override void LoadContent()
         {
             _spriteBatch = new SpriteBatch(GraphicsDevice);
+            _pipeSpriteMap = Content.Load<Texture2D>("Pipe");
+            _pipeManager = new PipeManager(_graphics, _pipeSpriteMap);
+            _pipeManager.SpawnPipe();
             _background = new Background(Content.Load<Texture2D>("Sky"), 50f);
             _bird = new Bird(Content.Load<Texture2D>("bird"), new Vector2(_screenWidth / 3f, _screenHeight / 2f));
             _birdDeadTexture = Content.Load<Texture2D>("BirdDead");
@@ -65,6 +87,7 @@ namespace FlappyBird
         protected override void Update(GameTime gameTime)
         {
             _background.Update(gameTime, _screenWidth);
+            float deltaTime = (float)gameTime.ElapsedGameTime.TotalSeconds;
             if (GamePad.GetState(PlayerIndex.One).Buttons.Back == ButtonState.Pressed || Keyboard.GetState().IsKeyDown(Keys.Escape))
                 Exit();
 
@@ -94,6 +117,7 @@ namespace FlappyBird
                 // TODO: Implement collision detection with _pipeManager
             }
 
+            _pipeManager.Update(deltaTime);
             base.Update(gameTime);
         }
 
@@ -104,6 +128,9 @@ namespace FlappyBird
             _background.Draw(_spriteBatch, _screenWidth, _screenHeight);
             _pipeManager.Draw(_spriteBatch);
             _bird.Draw(_spriteBatch);
+            _spriteBatch.End();
+            _spriteBatch.Begin(samplerState: SamplerState.PointClamp);
+            _pipeManager.Draw(_spriteBatch);
             _spriteBatch.End();
 
             base.Draw(gameTime);
