@@ -28,6 +28,9 @@ namespace FlappyBird
         private SoundManager _soundManager = new SoundManager();
         private SoundEffect _soundManagerDie;
         private SoundEffect _soundManagerFlap;
+        private Bird _bird;
+        private KeyboardState _previousKeyboard;
+        private MouseState _previousMouse;
         private const int _screenWidth = 480;
         private const int _screenHeight = 720;
         public enum GameState
@@ -37,7 +40,7 @@ namespace FlappyBird
             GameOver
         }
 
-        public static class settings
+        public static class Settings
         {
             public static int ScreenWidth = 480;
             public static int ScreenHeight = 720;
@@ -50,8 +53,8 @@ namespace FlappyBird
             Content.RootDirectory = "Content";
             IsMouseVisible = true;
 
-            _graphics.PreferredBackBufferWidth = _screenWidth;
-            _graphics.PreferredBackBufferHeight = _screenHeight;
+            _graphics.PreferredBackBufferWidth = Settings.ScreenWidth;
+            _graphics.PreferredBackBufferHeight = Settings.ScreenHeight;
         }
 
         protected override void Initialize()
@@ -69,6 +72,7 @@ namespace FlappyBird
             _font = Content.Load<SpriteFont>("MyFont");
             _soundManagerDie = Content.Load<SoundEffect>("BirdDie");
             _soundManagerFlap = Content.Load<SoundEffect>("BirdFlap");
+            _bird = new Bird(Content.Load<Texture2D>("bird"), new Vector2(_screenWidth / 3f, _screenHeight / 2f));
 
             _pipeSpriteMap = Content.Load<Texture2D>("Pipe");
             _pipeManager = new PipeManager(_graphics, _pipeSpriteMap);
@@ -83,6 +87,22 @@ namespace FlappyBird
             float deltaTime = (float)gameTime.ElapsedGameTime.TotalSeconds;
             if (GamePad.GetState(PlayerIndex.One).Buttons.Back == ButtonState.Pressed || Keyboard.GetState().IsKeyDown(Keys.Escape))
                 Exit();
+
+            // Flap once per press
+            KeyboardState keyboard = Keyboard.GetState();
+            MouseState mouse = Mouse.GetState();
+            bool spacePressed = keyboard.IsKeyDown(Keys.Space) && _previousKeyboard.IsKeyUp(Keys.Space);
+            bool clicked = mouse.LeftButton == ButtonState.Pressed && _previousMouse.LeftButton == ButtonState.Released;
+            if (spacePressed || clicked)
+                _bird.Flap();
+            _previousKeyboard = keyboard;
+            _previousMouse = mouse;
+
+            _bird.Update((float)gameTime.ElapsedGameTime.TotalSeconds);
+
+            // Test only: put the bird back if it falls off the bottom
+            if (_bird.Bounds.Top > _screenHeight)
+                _bird.Reset();
             // TODO: Add your update logic here
             //_soundManager.PlayBirdDeathSound(_soundManagerDie);
             //_soundManager.PlayBirdFlapSound(_soundManagerFlap);
@@ -95,7 +115,7 @@ namespace FlappyBird
             GraphicsDevice.Clear(Color.CornflowerBlue);
             _spriteBatch.Begin();
             _background.Draw(_spriteBatch, _screenWidth, _screenHeight);
-            // TODO: Add your drawing code here
+            _bird.Draw(_spriteBatch);
             _spriteBatch.End();
             _spriteBatch.Begin(samplerState: SamplerState.PointClamp);
             _pipeManager.Draw(_spriteBatch);
