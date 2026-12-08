@@ -19,6 +19,8 @@ namespace FlappyBird
         private SoundEffect _soundManagerFlap;
         private const int _screenWidth = 480;
         private const int _screenHeight = 720;
+        private const float _addCoinSpace = 260f;
+        private float _coinSpeed = 100f;
 
         public Game1()
         {
@@ -51,6 +53,7 @@ namespace FlappyBird
 
         protected override void Update(GameTime gameTime)
         {
+
             _background.Update(gameTime, _screenWidth);
             if (GamePad.GetState(PlayerIndex.One).Buttons.Back == ButtonState.Pressed || Keyboard.GetState().IsKeyDown(Keys.Escape))
                 Exit();
