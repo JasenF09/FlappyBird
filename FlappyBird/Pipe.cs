@@ -19,6 +19,8 @@ namespace FlappyBird
         private Vector2 _position;
         Rectangle _head = new Rectangle(0, 0, 32, 32);
         Rectangle _body = new Rectangle(32, 0, 32, 32);
+        Rectangle _topHalf;
+        Rectangle _bottomHalf;
         private float _gap; // gap size
         private int _gapTop; // top height of the gap
         private const int Width = 80;
@@ -36,6 +38,8 @@ namespace FlappyBird
             _gap = gap;
             _gapTop = gapTop;
             _position = new Vector2(spawnX, 0); // Initialize position
+            _topHalf = new Rectangle((int) _position.X, 0, Width, _gapTop);
+            _bottomHalf = new Rectangle((int)_position.X, ((int) _gapTop + (int) _gap), Width, _graphics.PreferredBackBufferHeight - ((int)_gapTop + (int)_gap));
         }
 
         private const float Scale = 2f;
@@ -70,11 +74,6 @@ namespace FlappyBird
             {
                 spriteBatch.Draw(_texture, new Vector2(_position.X, y), _body, Color.White, 0f, Vector2.Zero, Scale, SpriteEffects.None, 0f);
             }
-        }
-
-        public bool Collision(Rectangle )
-        {
-            return false;
         }
     }
 }

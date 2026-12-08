@@ -110,8 +110,10 @@ namespace FlappyBird
                 }
 
                 // Check collision with pipes
-                Rectangle _birdCollision = new Rectangle Bird.Bounds;
-                _birdCollision.Collision();
+
+                //Rectangle _birdCollision = new Rectangle Bird.Bounds;
+                //_birdCollision.Collision();
+
                 // TODO: Implement collision detection with _pipeManager
             }
 
