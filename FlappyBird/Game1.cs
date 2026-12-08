@@ -4,11 +4,22 @@ using Microsoft.Xna.Framework.Input;
 using Microsoft.Xna.Framework.Audio;
 using System.Threading;
 using System.Runtime.CompilerServices;
+using System.IO.Pipelines;
+using System.Net.Mime;
+using Microsoft.Xna.Framework.Media;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using static System.Runtime.InteropServices.JavaScript.JSType;
 
 namespace FlappyBird
 {
     public class Game1 : Game
     {
+        Texture2D _pipeSpriteMap;
+        PipeManager _pipeManager;
         private GraphicsDeviceManager _graphics;
         private SpriteBatch _spriteBatch;
         private Background _background;
@@ -59,6 +70,9 @@ namespace FlappyBird
             _soundManagerDie = Content.Load<SoundEffect>("BirdDie");
             _soundManagerFlap = Content.Load<SoundEffect>("BirdFlap");
 
+            _pipeSpriteMap = Content.Load<Texture2D>("Pipe");
+            _pipeManager = new PipeManager(_graphics, _pipeSpriteMap);
+            _pipeManager.SpawnPipe();
             // TODO: use this.Content to load your game content here
         }
 
@@ -66,11 +80,15 @@ namespace FlappyBird
         {
 
             _background.Update(gameTime, _screenWidth);
+            float deltaTime = (float)gameTime.ElapsedGameTime.TotalSeconds;
             if (GamePad.GetState(PlayerIndex.One).Buttons.Back == ButtonState.Pressed || Keyboard.GetState().IsKeyDown(Keys.Escape))
                 Exit();
             // TODO: Add your update logic here
             //_soundManager.PlayBirdDeathSound(_soundManagerDie);
             //_soundManager.PlayBirdFlapSound(_soundManagerFlap);
+
+            _pipeManager.Update(deltaTime);
+            base.Update(gameTime);
         }
         protected override void Draw(GameTime gameTime)
         {
@@ -80,6 +98,9 @@ namespace FlappyBird
             _spriteBatch.DrawString(_font, "Score: " + _scoreManager.GetScore(), new Vector2(10, 10), Color.Black);
             _spriteBatch.DrawString(_font, "High Score: " + _scoreManager.GetHighScore(), new Vector2(10, 40), Color.Black);
             // TODO: Add your drawing code here
+            _spriteBatch.End();
+            _spriteBatch.Begin(samplerState: SamplerState.PointClamp);
+            _pipeManager.Draw(_spriteBatch);
             _spriteBatch.End();
 
             base.Draw(gameTime);
