@@ -71,5 +71,10 @@ namespace FlappyBird
                 spriteBatch.Draw(_texture, new Vector2(_position.X, y), _body, Color.White, 0f, Vector2.Zero, Scale, SpriteEffects.None, 0f);
             }
         }
+
+        public bool Collision(Rectangle )
+        {
+            return false;
+        }
     }
 }
