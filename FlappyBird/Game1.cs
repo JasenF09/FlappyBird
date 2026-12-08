@@ -88,12 +88,17 @@ namespace FlappyBird
             bool spacePressed = keyboard.IsKeyDown(Keys.Space) && _previousKeyboard.IsKeyUp(Keys.Space);
             bool clicked = mouse.LeftButton == ButtonState.Pressed && _previousMouse.LeftButton == ButtonState.Released;
             if (spacePressed || clicked)
-                _bird.Flap();
+                _gameState = GameState.Playing;
             _previousKeyboard = keyboard;
             _previousMouse = mouse;
 
             if (_gameState == GameState.Playing)
             {
+                if (spacePressed || clicked)
+                {
+                    _bird.Flap();
+                }
+
                 _bird.Update((float)gameTime.ElapsedGameTime.TotalSeconds);
                 _pipeManager.Update((float)gameTime.ElapsedGameTime.TotalSeconds);
 
