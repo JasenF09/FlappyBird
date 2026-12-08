@@ -29,19 +29,10 @@ namespace FlappyBird
         }
         private Background _background;
         private Bird _bird;
-        private PipeManager _pipeManager;
         private KeyboardState _previousKeyboard;
         private MouseState _previousMouse;
         private GameState _gameState;
         private Texture2D _birdDeadTexture;
-        private const int _screenWidth = 480;
-        private const int _screenHeight = 720;
-        public enum GameState
-        {
-            Ready,
-            Playing,
-            GameOver
-        }
 
         public static class Settings
         {
