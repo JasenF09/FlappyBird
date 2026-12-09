@@ -62,7 +62,6 @@ namespace FlappyBird
             _pipes.RemoveAll(p => p.IsOffScreen);
         }
         // is recycled to just behind the last pipe, new gap
-        // TODO: Collides(Rectangle bird) : true if it hits any pipe
 
         public void Draw(SpriteBatch spriteBatch)
         {
@@ -70,6 +69,19 @@ namespace FlappyBird
             {
                 pipe.Draw(spriteBatch);
             }
+        }
+
+        //Collides(Rectangle bird) : true if it hits any pipe
+        public bool Collision(Bird _bird)
+        {
+            foreach (Pipe pipe in _pipes)
+            {
+                if (_bird.Bounds.Intersects(pipe._topHalf) || _bird.Bounds.Intersects(pipe._bottomHalf))
+                {
+                    return true;
+                }
+            }
+            return false;
         }
     }
 }
