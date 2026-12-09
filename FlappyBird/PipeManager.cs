@@ -72,11 +72,11 @@ namespace FlappyBird
         }
 
         //Collides(Rectangle bird) : true if it hits any pipe
-        public bool Collision(Bird _bird)
+        public bool Collision(Bird bird)
         {
             foreach (Pipe pipe in _pipes)
             {
-                if (_bird.Bounds.Intersects(pipe._topHalf) || _bird.Bounds.Intersects(pipe._bottomHalf))
+                if (bird.Bounds.Intersects(pipe._topHalf) || bird.Bounds.Intersects(pipe._bottomHalf))
                 {
                     return true;
                 }

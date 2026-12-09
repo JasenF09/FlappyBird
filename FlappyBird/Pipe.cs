@@ -51,6 +51,8 @@ namespace FlappyBird
         public void Update(float deltaTime)
         {
             _position.X -= _speed * deltaTime;
+            _topHalf.X = (int)_position.X;
+            _bottomHalf.X = (int)_position.X;
         }
 
         public void Draw(SpriteBatch spriteBatch)
