@@ -2,6 +2,7 @@
 using Microsoft.Xna.Framework.Graphics;
 using Microsoft.Xna.Framework.Input;
 using System.Collections.Generic;
+using System.Diagnostics.CodeAnalysis;
 
 namespace FlappyBird
 {
@@ -12,6 +13,7 @@ namespace FlappyBird
         private Background _background;
         private const int _screenWidth = 480;
         private const int _screenHeight = 750;
+        private Texture2D _gameOver;
 
         public enum GameState
         {
@@ -19,7 +21,7 @@ namespace FlappyBird
             Playing,
             GameOver
         }
-        private GameState _state = GameState.Playing;
+        private GameState _gameState = GameState.Ready;
         private KeyboardState _previousKeys;
 
         public static class Settings
@@ -50,6 +52,7 @@ namespace FlappyBird
         {
             _spriteBatch = new SpriteBatch(GraphicsDevice);
             _background = new Background(Content.Load<Texture2D>("Sky"), 50f);
+            _gameOver = Content.Load<Texture2D>("GameOverScreen");
             // TODO: use this.Content to load your game content here
         }
 
@@ -61,14 +64,17 @@ namespace FlappyBird
 
             KeyboardState keys = Keyboard.GetState();
             float dt = (float)gameTime.ElapsedGameTime.TotalSeconds;
-            bool flapPressed = keys.IsKeyDown(Keys.Space) && !_previousKeys.IsKeyDown(Keys.Space);
+            bool flapPressed = keys.IsKeyDown(Keys.Space) && !_previousKeys.IsKeyDown(Keys.Space); 
 
-            if (_state == GameState.Ready && flapPressed)
+            if (_gameState == GameState.Ready)
             {
-                _state = GameState.Playing;
+                if (flapPressed)
+                {
+                    _gameState = GameState.Playing;
+                }
             }
 
-            else if (_state == GameState.Playing)
+            else if (_gameState == GameState.Playing)
             {
                 _background.Update(gameTime, _screenWidth);
 
@@ -76,12 +82,13 @@ namespace FlappyBird
 
             }
 
-            else if (_state == GameState.GameOver && flapPressed)
+            else if (_gameState == GameState.GameOver)
             {
-                _state = GameState.Ready;
-                // Reset game state here
+                if (flapPressed)
+                {
+                    _gameState = GameState.Ready;
+                }
             }
-
 
             // TODO: Add your update logic here
 
@@ -93,13 +100,14 @@ namespace FlappyBird
         {
             GraphicsDevice.Clear(Color.CornflowerBlue);
             _spriteBatch.Begin();
-            if (_state == GameState.Playing)
+
+            if (_gameState == GameState.Playing)
             {
                 _background.Draw(_spriteBatch, _screenWidth, _screenHeight);
             }
-            if (_state == GameState.GameOver)
+            if (_gameState == GameState.GameOver)
             {
-                //_GameOverScreen.Draw(_spriteBatch, _screenWidth, _screenHeight);
+                _spriteBatch.Draw(_gameOver, new Rectangle(0, 0, _screenWidth, _screenHeight), Color.White);
             }
 
             // TODO: Add your drawing code here
