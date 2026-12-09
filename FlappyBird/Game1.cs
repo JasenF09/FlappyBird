@@ -70,7 +70,7 @@ namespace FlappyBird
             _pipeManager.SpawnPipe();
 
             _gameOver = Content.Load<Texture2D>("GameOverScreen");
-            // TODO: use this.Content to load your game content here
+            // TODO: use this.Content to load your game content here.
         }
 
         protected override void Update(GameTime gameTime)
