@@ -25,6 +25,7 @@ namespace FlappyBird
         private const int GapSize = 170;
         private float _speed;
         GraphicsDeviceManager _graphics;
+        public bool Scored { get; set; }
         public Pipe()
         { }
 

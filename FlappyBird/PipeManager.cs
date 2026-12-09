@@ -24,6 +24,11 @@ namespace FlappyBird
         private float _speed = 100f; // Set default speed
         GraphicsDeviceManager _graphics;
 
+        public List<Pipe> GetPipes()
+        {
+            return _pipes;
+        }
+
         public PipeManager(GraphicsDeviceManager graphics, Texture2D texture)
         {
             _graphics = graphics;
@@ -71,5 +76,6 @@ namespace FlappyBird
                 pipe.Draw(spriteBatch);
             }
         }
+      
     }
 }

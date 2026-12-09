@@ -67,7 +67,6 @@ namespace FlappyBird
         protected override void LoadContent()
         {
             _spriteBatch = new SpriteBatch(GraphicsDevice);
-            _scoreManager = new ScoreManager();
             _background = new Background(Content.Load<Texture2D>("Sky"), 50f);
             _font = Content.Load<SpriteFont>("MyFont");
             _soundManagerDie = Content.Load<SoundEffect>("BirdDie");
@@ -77,6 +76,7 @@ namespace FlappyBird
             _pipeSpriteMap = Content.Load<Texture2D>("Pipe");
             _pipeManager = new PipeManager(_graphics, _pipeSpriteMap);
             _pipeManager.SpawnPipe();
+            _scoreManager = new ScoreManager(_pipeManager);
             // TODO: use this.Content to load your game content here
         }
 
@@ -103,11 +103,12 @@ namespace FlappyBird
             // Test only: put the bird back if it falls off the bottom
             if (_bird.Bounds.Top > _screenHeight)
                 _bird.Reset();
-            // TODO: Add your update logic here
+            
             //_soundManager.PlayBirdDeathSound(_soundManagerDie);
             //_soundManager.PlayBirdFlapSound(_soundManagerFlap);
 
             _pipeManager.Update(deltaTime);
+            _scoreManager.UpdateScore(_bird);
             base.Update(gameTime);
         }
         protected override void Draw(GameTime gameTime)

@@ -8,6 +8,29 @@ namespace FlappyBird
     {
         private int _score;
         private int _highScore;
+        public readonly PipeManager _pipeManager;
+
+        public ScoreManager(PipeManager pipeManager)
+        {
+            _pipeManager = pipeManager;
+        }
+
+        public void UpdateScore(Bird bird)
+        {
+            var pipes = _pipeManager.GetPipes();
+            if (pipes.Count == 0)
+            {
+                return;
+            }
+
+            Pipe oldest = pipes[0];
+
+            if (!oldest.Scored && oldest.X + 40 < bird.Position.X)
+            {
+                oldest.Scored = true;
+                AddScore();
+            }
+        }
 
         public void AddScore()
         {
