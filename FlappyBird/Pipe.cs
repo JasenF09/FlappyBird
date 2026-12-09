@@ -19,8 +19,8 @@ namespace FlappyBird
         private Vector2 _position;
         Rectangle _head = new Rectangle(0, 0, 32, 32);
         Rectangle _body = new Rectangle(32, 0, 32, 32);
-        Rectangle _topHalf;
-        Rectangle _bottomHalf;
+        public Rectangle _topHalf;
+        public Rectangle _bottomHalf;
         private float _gap; // gap size
         private int _gapTop; // top height of the gap
         private const int Width = 80;
