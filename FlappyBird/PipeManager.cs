@@ -15,6 +15,7 @@ namespace FlappyBird
 {
     internal class PipeManager
     {
+        public bool BirdDeath = false;
         private static readonly Random _random = new Random();
         private List<Pipe> _pipes = new List<Pipe>();
         private const float Spacing = 260f;
@@ -76,6 +77,6 @@ namespace FlappyBird
                 pipe.Draw(spriteBatch);
             }
         }
-      
+
     }
 }

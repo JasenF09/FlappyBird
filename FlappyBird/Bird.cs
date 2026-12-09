@@ -5,6 +5,7 @@ namespace FlappyBird
 {
     internal class Bird
     {
+        public bool BirdFlap = false;
         // Sprite sheet
         private const int FrameWidth = 48;
         private const int FrameHeight = 34;
@@ -53,6 +54,7 @@ namespace FlappyBird
         {
             // A flap replaces the current speed rather than adding to it,
             _velocityY = FlapSpeed;
+            BirdFlap = true;
         }
 
         public void Update(float dt)
@@ -74,6 +76,11 @@ namespace FlappyBird
                 _frameTimer -= FrameTime;
                 _frame = (_frame + 1) % FrameCount;
             }
+        }
+
+        public bool BirdFlapAnswer()
+        {
+            return BirdFlap;
         }
 
         public Rectangle Bounds => new Rectangle(

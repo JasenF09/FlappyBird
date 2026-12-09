@@ -103,9 +103,19 @@ namespace FlappyBird
             // Test only: put the bird back if it falls off the bottom
             if (_bird.Bounds.Top > _screenHeight)
                 _bird.Reset();
-            
+
             //_soundManager.PlayBirdDeathSound(_soundManagerDie);
-            //_soundManager.PlayBirdFlapSound(_soundManagerFlap);
+            if (_bird.BirdFlapAnswer() == true)
+            {
+                _soundManager.PlayBirdFlapSound(_soundManagerFlap);
+                _bird.BirdFlap = false;
+            }
+            if (_pipeManager.BirdDeathAnswer() == true)
+            {
+                _soundManager.PlayBirdDeathSound(_soundManagerDie);
+                _pipeManager.BirdDeath = false;
+            }
+            //_soundManager.PlayBirdFlapSound(_soundManagerFlap); 
 
             _pipeManager.Update(deltaTime);
             _scoreManager.UpdateScore(_bird);
