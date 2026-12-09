@@ -26,6 +26,7 @@ namespace FlappyBird
         private const int Width = 80;
         private const int GapSize = 170;
         private float _speed;
+        private float _parallaxMultiplier = 1.5f;
         GraphicsDeviceManager _graphics;
         public Pipe()
         { }
@@ -50,7 +51,7 @@ namespace FlappyBird
 
         public void Update(float deltaTime)
         {
-            _position.X -= _speed * deltaTime;
+            _position.X -= _speed * deltaTime * _parallaxMultiplier;
         }
 
         public void Draw(SpriteBatch spriteBatch)

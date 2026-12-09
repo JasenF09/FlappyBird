@@ -17,7 +17,7 @@ namespace FlappyBird
     {
         private static readonly Random _random = new Random();
         private List<Pipe> _pipes = new List<Pipe>();
-        private const float Spacing = 260f;
+        private const float Spacing = 200f;
         private float _gap; // gap size
         private int _gapTop; // top height of the gap
         private Texture2D _texture;

@@ -136,16 +136,17 @@ namespace FlappyBird
                 }
 
                 // Check collision with pipes
-
-                //Rectangle _birdCollision = new Rectangle Bird.Bounds;
-                //_birdCollision.Collision();
+                if (_pipeManager.Collision(_bird))
+                {
+                    _gameState = GameState.GameOver;
+                    _bird.Dead();
+                }
 
                 // TODO: Implement collision detection with _pipeManager
             }
 
             // TODO: Add your update logic here
 
-            _pipeManager.Update(deltaTime);
             _previousKeys = keys;
             base.Update(gameTime);
         }
