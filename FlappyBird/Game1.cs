@@ -26,7 +26,6 @@ namespace FlappyBird
         private Bird _bird;
         private KeyboardState _previousKeyboard;
         private MouseState _previousMouse;
-        private GameState _gameState;
         private Texture2D _birdDeadTexture;
         private GameState _gameState = GameState.Ready;
         private KeyboardState _previousKeys;
@@ -90,33 +89,10 @@ namespace FlappyBird
             _previousKeyboard = keyboard;
             _previousMouse = mouse;
 
-            if (_gameState == GameState.Playing)
-            {
-                if (spacePressed || clicked)
-                {
-                    _bird.Flap();
-                }
-
-                _bird.Update((float)gameTime.ElapsedGameTime.TotalSeconds);
-                _pipeManager.Update((float)gameTime.ElapsedGameTime.TotalSeconds);
-
-                // Check if bird fell off the bottom
-                if (_bird.Bounds.Top > _screenHeight)
-                {
-                    _gameState = GameState.GameOver;
-                    _bird.Dead();
-                }
-
-                // Check collision with pipes
-
-                //Rectangle _birdCollision = new Rectangle Bird.Bounds;
-                //_birdCollision.Collision();
-
-                // TODO: Implement collision detection with _pipeManager
-            }
+            
             KeyboardState keys = Keyboard.GetState();
             float dt = (float)gameTime.ElapsedGameTime.TotalSeconds;
-            bool flapPressed = keys.IsKeyDown(Keys.Space) && !_previousKeys.IsKeyDown(Keys.Space); 
+            bool flapPressed = keys.IsKeyDown(Keys.Space) && !_previousKeys.IsKeyDown(Keys.Space);
 
             if (_gameState == GameState.Ready)
             {
@@ -142,6 +118,31 @@ namespace FlappyBird
                 }
             }
 
+            if (_gameState == GameState.Playing)
+            {
+                if (spacePressed || clicked)
+                {
+                    _bird.Flap();
+                }
+
+                _bird.Update((float)gameTime.ElapsedGameTime.TotalSeconds);
+                _pipeManager.Update((float)gameTime.ElapsedGameTime.TotalSeconds);
+
+                // Check if bird fell off the bottom
+                if (_bird.Bounds.Top > _screenHeight)
+                {
+                    _gameState = GameState.GameOver;
+                    _bird.Dead();
+                }
+
+                // Check collision with pipes
+
+                //Rectangle _birdCollision = new Rectangle Bird.Bounds;
+                //_birdCollision.Collision();
+
+                // TODO: Implement collision detection with _pipeManager
+            }
+
             // TODO: Add your update logic here
 
             _pipeManager.Update(deltaTime);
@@ -154,10 +155,11 @@ namespace FlappyBird
             GraphicsDevice.Clear(Color.CornflowerBlue);
             _spriteBatch.Begin();
 
-            if (_gameState == GameState.Playing)
-            {
-                _background.Draw(_spriteBatch, _screenWidth, _screenHeight);
-            }
+            _background.Draw(_spriteBatch, _screenWidth, _screenHeight);
+
+            _pipeManager.Draw(_spriteBatch);
+            _bird.Draw(_spriteBatch);
+
             if (_gameState == GameState.GameOver)
             {
                 _spriteBatch.Draw(_gameOver, new Rectangle(0, 0, _screenWidth, _screenHeight), Color.White);
