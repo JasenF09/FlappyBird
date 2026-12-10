@@ -36,6 +36,7 @@ namespace FlappyBird
 
         // Limiters
         private bool _canFlap = true;
+        private bool _canMove = true;
 
         public Bird(Texture2D sheet, Vector2 startPosition)
         {
@@ -58,10 +59,11 @@ namespace FlappyBird
             _position = _startPosition;
             _velocityY = 0f;
             _frame = 0;
-            _frameTimer = 0f;
+            _frameTimer = 0.1f;
             _rotation = 0f;
             _isDead = false;
             _canFlap = true;
+            _canMove = false;
         }
 
         public void Dead()
@@ -75,26 +77,38 @@ namespace FlappyBird
         public void Flap()
         {
             // A flap replaces the current speed rather than adding to it,
-            if (!_isDead && _canFlap)
+            if (!_isDead && _canFlap && _canMove)
             {
                 _velocityY = FlapSpeed;
-                BirdFlap = true;
+                _canFlap = false;  // Prevent multiple flaps from one press
             }
+        }
+
+        public void EnableMovement()
+        {
+            _canMove = true;
         }
 
         public void Update(float dt)
         {
-            // 1. gravity changes the velocity
-            _velocityY = MathHelper.Min(_velocityY + Gravity * dt, MaxFallSpeed);
+            if (_canMove)
+            {
+                // 1. gravity changes the velocity
+                _velocityY = MathHelper.Min(_velocityY + Gravity * dt, MaxFallSpeed);
 
-            // 2. the velocity changes the position
-            _position.Y += _velocityY * dt;
+                // 2. the velocity changes the position
+                _position.Y += _velocityY * dt;
 
-            // 3. tilt follows the vertical speed, clamped so it never spins round
-            float tiltDegrees = MathHelper.Clamp(_velocityY * TiltPerSpeed, MaxTiltUp, MaxTiltDown);
-            _rotation = MathHelper.ToRadians(tiltDegrees);
+                // 3. tilt follows the vertical speed, clamped so it never spins round
+                float tiltDegrees = MathHelper.Clamp(_velocityY * TiltPerSpeed, MaxTiltUp, MaxTiltDown);
+                _rotation = MathHelper.ToRadians(tiltDegrees);
+                
+                // Reset flap flag when falling (allow next flap)
+                if (_velocityY > 0)
+                    _canFlap = true;
+            }
 
-            // 4. next animation frame every 0.1 s (only when alive)
+            // 4. Animation always plays (unless dead)
             if (!_isDead)
             {
                 _frameTimer += dt;
