@@ -23,7 +23,7 @@ namespace FlappyBird
         public Rectangle _bottomHalf;
         private float _gap; // gap size
         private int _gapTop; // top height of the gap
-        private const int Width = 80;
+        private const int Width = 62;
         private const int GapSize = 170;
         private float _speed;
         private float _parallaxMultiplier = 1.5f;
