@@ -95,9 +95,12 @@ namespace FlappyBird
 
             if (_gameState == GameState.Ready)
             {
+                _background.Update(gameTime, _screenWidth);
+                _bird.Update((float)gameTime.ElapsedGameTime.TotalSeconds);
                 if (flapPressed || clicked)
                 {
                     _gameState = GameState.Playing;
+                    _bird.EnableMovement();  // Enable physics when playing
                 }
             }
 
