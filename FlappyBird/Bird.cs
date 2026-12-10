@@ -68,6 +68,7 @@ namespace FlappyBird
             _isDead = true;
             _velocityY = -300f;
             _canFlap = false;
+            _frame = 0;
         }
 
         public void Flap()
