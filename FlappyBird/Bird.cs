@@ -25,21 +25,33 @@ namespace FlappyBird
         private const int HitboxInset = 4;
 
         private readonly Texture2D _sheet;
+        private Texture2D _deadSheet;
         private readonly Vector2 _startPosition;
         private Vector2 _position;    // CENTRE of bird
         private float _velocityY;    // + is down
         private int _frame;
         private float _frameTimer;
         private float _rotation;     // radians
+        private bool _isDead;
+
+        // Limiters
+        private bool _canFlap = true;
 
         public Bird(Texture2D sheet, Vector2 startPosition)
         {
             _sheet = sheet;
             _startPosition = startPosition;
+            _isDead = false;
             Reset();
         }
 
         public Vector2 Position => _position;
+        public bool IsDead => _isDead;
+
+        public void SetDeadTexture(Texture2D deadSheet)
+        {
+            _deadSheet = deadSheet;
+        }
 
         public void Reset()
         {
@@ -48,13 +60,22 @@ namespace FlappyBird
             _frame = 0;
             _frameTimer = 0f;
             _rotation = 0f;
+            _isDead = false;
+            _canFlap = true;
+        }
+
+        public void Dead()
+        {
+            _isDead = true;
+            _velocityY = -300f;
+            _canFlap = false;
         }
 
         public void Flap()
         {
             // A flap replaces the current speed rather than adding to it,
-            _velocityY = FlapSpeed;
-            BirdFlap = true;
+            if (!_isDead && _canFlap)
+                _velocityY = FlapSpeed;
         }
 
         public void Update(float dt)
@@ -69,12 +90,15 @@ namespace FlappyBird
             float tiltDegrees = MathHelper.Clamp(_velocityY * TiltPerSpeed, MaxTiltUp, MaxTiltDown);
             _rotation = MathHelper.ToRadians(tiltDegrees);
 
-            // 4. next animation frame every 0.1 s
-            _frameTimer += dt;
-            while (_frameTimer >= FrameTime)
+            // 4. next animation frame every 0.1 s (only when alive)
+            if (!_isDead)
             {
-                _frameTimer -= FrameTime;
-                _frame = (_frame + 1) % FrameCount;
+                _frameTimer += dt;
+                while (_frameTimer >= FrameTime)
+                {
+                    _frameTimer -= FrameTime;
+                    _frame = (_frame + 1) % FrameCount;
+                }
             }
         }
 
@@ -91,9 +115,10 @@ namespace FlappyBird
 
         public void Draw(SpriteBatch spriteBatch)
         {
+            Texture2D textureToUse = _isDead ? _deadSheet : _sheet;
             Rectangle source = new Rectangle(_frame * FrameWidth, 0, FrameWidth, FrameHeight);
             Vector2 origin = new Vector2(FrameWidth / 2f, FrameHeight / 2f);
-            spriteBatch.Draw(_sheet, _position, source,
+            spriteBatch.Draw(textureToUse, _position, source,
                 Color.White, _rotation, origin, 1f,
                 SpriteEffects.None, 0f);
         }

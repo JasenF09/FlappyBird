@@ -18,7 +18,7 @@ namespace FlappyBird
         public bool BirdDeath = false;
         private static readonly Random _random = new Random();
         private List<Pipe> _pipes = new List<Pipe>();
-        private const float Spacing = 260f;
+        private const float Spacing = 200f;
         private float _gap; // gap size
         private int _gapTop; // top height of the gap
         private Texture2D _texture;
@@ -68,7 +68,6 @@ namespace FlappyBird
             _pipes.RemoveAll(p => p.IsOffScreen);
         }
         // is recycled to just behind the last pipe, new gap
-        // TODO: Collides(Rectangle bird) : true if it hits any pipe
 
         public void Draw(SpriteBatch spriteBatch)
         {
@@ -76,6 +75,19 @@ namespace FlappyBird
             {
                 pipe.Draw(spriteBatch);
             }
+        }
+
+        //Collides(Rectangle bird) : true if it hits any pipe
+        public bool Collision(Bird bird)
+        {
+            foreach (Pipe pipe in _pipes)
+            {
+                if (bird.Bounds.Intersects(pipe._topHalf) || bird.Bounds.Intersects(pipe._bottomHalf))
+                {
+                    return true;
+                }
+            }
+            return false;
         }
 
     }

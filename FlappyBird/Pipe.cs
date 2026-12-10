@@ -19,11 +19,14 @@ namespace FlappyBird
         private Vector2 _position;
         Rectangle _head = new Rectangle(0, 0, 32, 32);
         Rectangle _body = new Rectangle(32, 0, 32, 32);
+        public Rectangle _topHalf;
+        public Rectangle _bottomHalf;
         private float _gap; // gap size
         private int _gapTop; // top height of the gap
         private const int Width = 80;
         private const int GapSize = 170;
         private float _speed;
+        private float _parallaxMultiplier = 1.5f;
         GraphicsDeviceManager _graphics;
         public bool Scored { get; set; }
         public Pipe()
@@ -37,6 +40,8 @@ namespace FlappyBird
             _gap = gap;
             _gapTop = gapTop;
             _position = new Vector2(spawnX, 0); // Initialize position
+            _topHalf = new Rectangle((int) _position.X, 0, Width, _gapTop);
+            _bottomHalf = new Rectangle((int)_position.X, ((int) _gapTop + (int) _gap), Width, _graphics.PreferredBackBufferHeight - ((int)_gapTop + (int)_gap));
         }
 
         private const float Scale = 2f;
@@ -47,7 +52,9 @@ namespace FlappyBird
 
         public void Update(float deltaTime)
         {
-            _position.X -= _speed * deltaTime;
+            _position.X -= _speed * deltaTime * _parallaxMultiplier;
+            _topHalf = new Rectangle((int)_position.X, 0, Width, _gapTop);
+            _bottomHalf = new Rectangle((int)_position.X, ((int)_gapTop + (int)_gap), Width, _graphics.PreferredBackBufferHeight - ((int)_gapTop + (int)_gap));
         }
 
         public void Draw(SpriteBatch spriteBatch)
