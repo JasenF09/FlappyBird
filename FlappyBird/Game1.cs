@@ -89,8 +89,6 @@ namespace FlappyBird
 
         protected override void Update(GameTime gameTime)
         {
-
-            _background.Update(gameTime, _screenWidth);
             float deltaTime = (float)gameTime.ElapsedGameTime.TotalSeconds;
             if (GamePad.GetState(PlayerIndex.One).Buttons.Back == ButtonState.Pressed || Keyboard.GetState().IsKeyDown(Keys.Escape))
                 Exit();
@@ -149,7 +147,11 @@ namespace FlappyBird
                     _gameState = GameState.GameOver;
                     _bird.Dead();
                 }
-
+                if (_bird.Bounds.Top < 0)
+                {
+                    _gameState = GameState.GameOver; 
+                    _bird.Dead();
+                }
                 // Check collision with pipes
                 if (_pipeManager.Collision(_bird))
                 {
@@ -167,14 +169,13 @@ namespace FlappyBird
                 flapInstance.Play();
                 _bird.BirdFlap = false;
             }
-            //if (_pipeManager.BirdDeathAnswer() == true)
-            //{
-            //    SoundEffectInstance dieInstance = _soundManagerDie.CreateInstance();
-            //    dieInstance.Volume = 0.5f; // Set the volume to 50%
-            //    dieInstance.Play();
-            //    _pipeManager.BirdDeath = false;
-            //}
-            //_soundManager.PlayBirdFlapSound(_soundManagerFlap); 
+            if (_pipeManager.BirdDeathAnswer() == true)
+            {
+                SoundEffectInstance dieInstance = _soundManagerDie.CreateInstance();
+                dieInstance.Volume = 0.5f; // Set the volume to 50%
+                dieInstance.Play();
+                _pipeManager.BirdDeath = false;
+            }
 
             // TODO: Add your update logic here
             _previousKeys = keys;
