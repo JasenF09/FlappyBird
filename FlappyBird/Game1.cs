@@ -1,6 +1,13 @@
 ﻿using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Microsoft.Xna.Framework.Input;
+using Microsoft.Xna.Framework.Audio;
+using System.Threading;
+using System.Runtime.CompilerServices;
+using System.IO.Pipelines;
+using System.Net.Mime;
+using Microsoft.Xna.Framework.Media;
+using System;
 using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;
 
@@ -13,6 +20,15 @@ namespace FlappyBird
         PipeManager _pipeManager;
         private GraphicsDeviceManager _graphics;
         private SpriteBatch _spriteBatch;
+        private Background _background;
+        private ScoreManager _scoreManager;
+        private SpriteFont _font;
+        private SoundManager _soundManager = new SoundManager();
+        private SoundEffect _soundManagerDie;
+        private SoundEffect _soundManagerFlap;
+        private Bird _bird;
+        private KeyboardState _previousKeyboard;
+        private MouseState _previousMouse;
         private const int _screenWidth = 480;
         private const int _screenHeight = 750;
         private Texture2D _gameOver;
@@ -23,10 +39,6 @@ namespace FlappyBird
             Playing,
             GameOver
         }
-        private Background _background;
-        private Bird _bird;
-        private KeyboardState _previousKeyboard;
-        private MouseState _previousMouse;
         private Texture2D _birdDeadTexture;
         private GameState _gameState = GameState.Ready;
         private KeyboardState _previousKeys;
@@ -41,7 +53,7 @@ namespace FlappyBird
         public Game1()
         {
             _graphics = new GraphicsDeviceManager(this);
-            Content.RootDirectory = "Content";
+            Content.RootDirectory = "Content";  
             IsMouseVisible = true;
 
             _graphics.PreferredBackBufferWidth = Settings.ScreenWidth;
@@ -59,23 +71,26 @@ namespace FlappyBird
         protected override void LoadContent()
         {
             _spriteBatch = new SpriteBatch(GraphicsDevice);
-            _pipeSpriteMap = Content.Load<Texture2D>("Pipe");
-            _pipeManager = new PipeManager(_graphics, _pipeSpriteMap);
-            _pipeManager.SpawnPipe();
             _background = new Background(Content.Load<Texture2D>("Sky"), 50f);
+            _font = Content.Load<SpriteFont>("MyFont");
+            _soundManagerDie = Content.Load<SoundEffect>("BirdDie");
+            _soundManagerFlap = Content.Load<SoundEffect>("BirdFlap");
+            _gameOver = Content.Load<Texture2D>("GameOverScreen");
+
             _bird = new Bird(Content.Load<Texture2D>("bird"), new Vector2(_screenWidth / 3f, _screenHeight / 2f));
             _birdDeadTexture = Content.Load<Texture2D>("BirdDead");
             _bird.SetDeadTexture(_birdDeadTexture);
-            _pipeManager = new PipeManager(_graphics, Content.Load<Texture2D>("Pipe"));
-            _pipeManager.SpawnPipe();
 
-            _gameOver = Content.Load<Texture2D>("GameOverScreen");
-            // TODO: use this.Content to load your game content here.
+            _pipeSpriteMap = Content.Load<Texture2D>("Pipe");
+            _pipeManager = new PipeManager(_graphics, _pipeSpriteMap);
+            _pipeManager.SpawnPipe();
+            _scoreManager = new ScoreManager(_pipeManager);
         }
 
         protected override void Update(GameTime gameTime)
         {
 
+            _background.Update(gameTime, _screenWidth);
             float deltaTime = (float)gameTime.ElapsedGameTime.TotalSeconds;
             if (GamePad.GetState(PlayerIndex.One).Buttons.Back == ButtonState.Pressed || Keyboard.GetState().IsKeyDown(Keys.Escape))
                 Exit();
@@ -108,8 +123,8 @@ namespace FlappyBird
                 {
                     _gameState = GameState.Ready;
                     _bird.Reset();
-                    _pipeManager = new PipeManager(_graphics, _pipeSpriteMap);
-                    _pipeManager.SpawnPipe();
+                    _pipeManager.Reset();
+                    _scoreManager.ResetScore();
                 }
             }
 
@@ -138,14 +153,30 @@ namespace FlappyBird
                     _gameState = GameState.GameOver;
                     _bird.Dead();
                 }
+                _scoreManager.UpdateScore(_bird);
                 // TODO: Implement collision detection with _pipeManager
             }
+
+            if (_bird.BirdFlapAnswer() == true)
+            {
+                SoundEffectInstance flapInstance = _soundManagerFlap.CreateInstance();
+                flapInstance.Volume = 0.5f; // Set the volume to 50%
+                flapInstance.Play();
+                _bird.BirdFlap = false;
+            }
+            //if (_pipeManager.BirdDeathAnswer() == true)
+            //{
+            //    SoundEffectInstance dieInstance = _soundManagerDie.CreateInstance();
+            //    dieInstance.Volume = 0.5f; // Set the volume to 50%
+            //    dieInstance.Play();
+            //    _pipeManager.BirdDeath = false;
+            //}
+            //_soundManager.PlayBirdFlapSound(_soundManagerFlap); 
 
             // TODO: Add your update logic here
             _previousKeys = keys;
             base.Update(gameTime);
         }
-
         protected override void Draw(GameTime gameTime)
         {
             GraphicsDevice.Clear(Color.CornflowerBlue);
@@ -155,7 +186,8 @@ namespace FlappyBird
 
 
             _bird.Draw(_spriteBatch);
-
+            _spriteBatch.End();
+            _spriteBatch.Begin(samplerState: SamplerState.PointClamp);
             _pipeManager.Draw(_spriteBatch);
             if (_gameState == GameState.GameOver)
             {
@@ -165,6 +197,8 @@ namespace FlappyBird
 
 
             // TODO: Add your drawing code here
+            _spriteBatch.DrawString(_font, "Score: " + _scoreManager.GetScore(), new Vector2(10, 10), Color.Black);
+            _spriteBatch.DrawString(_font, "High Score: " + _scoreManager.GetHighScore(), new Vector2(10, 40), Color.Black);
             _spriteBatch.End();
 
             base.Draw(gameTime);

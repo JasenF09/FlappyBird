@@ -15,6 +15,7 @@ namespace FlappyBird
 {
     internal class PipeManager
     {
+        public bool BirdDeath = false;
         private static readonly Random _random = new Random();
         private List<Pipe> _pipes = new List<Pipe>();
         private const float Spacing = 200f;
@@ -23,6 +24,11 @@ namespace FlappyBird
         private Texture2D _texture;
         private float _speed = 100f; // Set default speed
         GraphicsDeviceManager _graphics;
+
+        public List<Pipe> GetPipes()
+        {
+            return _pipes;
+        }
 
         public PipeManager(GraphicsDeviceManager graphics, Texture2D texture)
         {
@@ -83,5 +89,11 @@ namespace FlappyBird
             }
             return false;
         }
+        public void Reset()
+        {
+            _pipes.Clear();
+            SpawnPipe();
+        }
+
     }
 }

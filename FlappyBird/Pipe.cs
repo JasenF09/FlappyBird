@@ -28,6 +28,7 @@ namespace FlappyBird
         private float _speed;
         private float _parallaxMultiplier = 1.5f;
         GraphicsDeviceManager _graphics;
+        public bool Scored { get; set; }
         public Pipe()
         { }
 
