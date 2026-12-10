@@ -75,7 +75,11 @@ namespace FlappyBird
         {
             // A flap replaces the current speed rather than adding to it,
             if (!_isDead && _canFlap)
+            {
                 _velocityY = FlapSpeed;
+                BirdFlap = true;
+            }
+                
         }
 
         public void Update(float dt)
