@@ -110,11 +110,11 @@ namespace FlappyBird
                 _soundManager.PlayBirdFlapSound(_soundManagerFlap);
                 _bird.BirdFlap = false;
             }
-            if (_pipeManager.BirdDeathAnswer() == true)
-            {
-                _soundManager.PlayBirdDeathSound(_soundManagerDie);
-                _pipeManager.BirdDeath = false;
-            }
+            //if (_pipeManager.BirdDeathAnswer() == true)
+            //{
+            //    _soundManager.PlayBirdDeathSound(_soundManagerDie);
+            //    _pipeManager.BirdDeath = false;
+            //}
             //_soundManager.PlayBirdFlapSound(_soundManagerFlap); 
 
             _pipeManager.Update(deltaTime);
