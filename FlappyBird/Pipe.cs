@@ -52,6 +52,8 @@ namespace FlappyBird
         public void Update(float deltaTime)
         {
             _position.X -= _speed * deltaTime * _parallaxMultiplier;
+            _topHalf = new Rectangle((int)_position.X, 0, Width, _gapTop);
+            _bottomHalf = new Rectangle((int)_position.X, ((int)_gapTop + (int)_gap), Width, _graphics.PreferredBackBufferHeight - ((int)_gapTop + (int)_gap));
         }
 
         public void Draw(SpriteBatch spriteBatch)

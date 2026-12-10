@@ -103,7 +103,7 @@ namespace FlappyBird
                 }
             }
 
-            else if (_gameState == GameState.GameOver)
+            if (_gameState == GameState.GameOver)
             {
                 if (flapPressed)
                 {
@@ -143,7 +143,6 @@ namespace FlappyBird
             }
 
             // TODO: Add your update logic here
-
             _previousKeys = keys;
             base.Update(gameTime);
         }
@@ -155,12 +154,16 @@ namespace FlappyBird
 
             _background.Draw(_spriteBatch, _screenWidth, _screenHeight);
 
-            _pipeManager.Draw(_spriteBatch);
+
             _bird.Draw(_spriteBatch);
+
+            _pipeManager.Draw(_spriteBatch);
             if (_gameState == GameState.GameOver)
             {
                 _spriteBatch.Draw(_gameOver, new Rectangle(0, 0, _screenWidth, _screenHeight), Color.White);
             }
+
+
 
             // TODO: Add your drawing code here
             _spriteBatch.End();
