@@ -4,6 +4,7 @@ using Microsoft.Xna.Framework.Input;
 using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;
 
+
 namespace FlappyBird
 {
     public class Game1 : Game
@@ -69,7 +70,7 @@ namespace FlappyBird
             _pipeManager.SpawnPipe();
 
             _gameOver = Content.Load<Texture2D>("GameOverScreen");
-            // TODO: use this.Content to load your game content here
+            // TODO: use this.Content to load your game content here.
         }
 
         protected override void Update(GameTime gameTime)
@@ -102,24 +103,21 @@ namespace FlappyBird
                 }
             }
 
-            else if (_gameState == GameState.Playing)
-            {
-                _background.Update(gameTime, _screenWidth);
-
-                // Update game logic here
-
-            }
-
             else if (_gameState == GameState.GameOver)
             {
                 if (flapPressed)
                 {
                     _gameState = GameState.Ready;
+                    _bird.Reset();
+                    _pipeManager = new PipeManager(_graphics, _pipeSpriteMap);
+                    _pipeManager.SpawnPipe();
                 }
             }
 
             if (_gameState == GameState.Playing)
             {
+                _background.Update(gameTime, _screenWidth);
+
                 if (spacePressed || clicked)
                 {
                     _bird.Flap();
@@ -141,7 +139,6 @@ namespace FlappyBird
                     _gameState = GameState.GameOver;
                     _bird.Dead();
                 }
-
                 // TODO: Implement collision detection with _pipeManager
             }
 
@@ -160,7 +157,6 @@ namespace FlappyBird
 
             _pipeManager.Draw(_spriteBatch);
             _bird.Draw(_spriteBatch);
-
             if (_gameState == GameState.GameOver)
             {
                 _spriteBatch.Draw(_gameOver, new Rectangle(0, 0, _screenWidth, _screenHeight), Color.White);
