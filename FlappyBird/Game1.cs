@@ -75,7 +75,7 @@ namespace FlappyBird
 
         protected override void Update(GameTime gameTime)
         {
-            _background.Update(gameTime, _screenWidth);
+
             float deltaTime = (float)gameTime.ElapsedGameTime.TotalSeconds;
             if (GamePad.GetState(PlayerIndex.One).Buttons.Back == ButtonState.Pressed || Keyboard.GetState().IsKeyDown(Keys.Escape))
                 Exit();
@@ -85,19 +85,17 @@ namespace FlappyBird
             MouseState mouse = Mouse.GetState();
             bool spacePressed = keyboard.IsKeyDown(Keys.Space) && _previousKeyboard.IsKeyUp(Keys.Space);
             bool clicked = mouse.LeftButton == ButtonState.Pressed && _previousMouse.LeftButton == ButtonState.Released;
-            if (spacePressed || clicked)
-                _gameState = GameState.Playing;
             _previousKeyboard = keyboard;
             _previousMouse = mouse;
 
             
             KeyboardState keys = Keyboard.GetState();
             float dt = (float)gameTime.ElapsedGameTime.TotalSeconds;
-            bool flapPressed = keys.IsKeyDown(Keys.Space) && !_previousKeys.IsKeyDown(Keys.Space);
+            bool flapPressed = (keys.IsKeyDown(Keys.Space) && !_previousKeys.IsKeyDown(Keys.Space));
 
             if (_gameState == GameState.Ready)
             {
-                if (flapPressed)
+                if (flapPressed || clicked)
                 {
                     _gameState = GameState.Playing;
                 }
@@ -105,7 +103,8 @@ namespace FlappyBird
 
             if (_gameState == GameState.GameOver)
             {
-                if (flapPressed)
+                _bird.Update((float)gameTime.ElapsedGameTime.TotalSeconds);
+                if (flapPressed || clicked)
                 {
                     _gameState = GameState.Ready;
                     _bird.Reset();

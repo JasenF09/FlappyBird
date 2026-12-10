@@ -33,6 +33,9 @@ namespace FlappyBird
         private float _rotation;     // radians
         private bool _isDead;
 
+        // Limiters
+        private bool _canFlap = true;
+
         public Bird(Texture2D sheet, Vector2 startPosition)
         {
             _sheet = sheet;
@@ -57,18 +60,20 @@ namespace FlappyBird
             _frameTimer = 0f;
             _rotation = 0f;
             _isDead = false;
+            _canFlap = true;
         }
 
         public void Dead()
         {
             _isDead = true;
             _velocityY = -300f;
+            _canFlap = false;
         }
 
         public void Flap()
         {
             // A flap replaces the current speed rather than adding to it,
-            if (!_isDead)
+            if (!_isDead && _canFlap)
                 _velocityY = FlapSpeed;
         }
 
