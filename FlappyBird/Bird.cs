@@ -5,7 +5,6 @@ namespace FlappyBird
 {
     internal class Bird
     {
-        public bool BirdFlap = false;
         // Sprite sheet
         private const int FrameWidth = 48;
         private const int FrameHeight = 34;
@@ -113,10 +112,6 @@ namespace FlappyBird
             }
         }
 
-        public bool BirdFlapAnswer()
-        {
-            return BirdFlap;
-        }
 
         public Rectangle Bounds => new Rectangle(
             (int)(_position.X - FrameWidth / 2f) + HitboxInset,

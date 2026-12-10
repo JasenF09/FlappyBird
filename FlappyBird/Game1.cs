@@ -136,6 +136,7 @@ namespace FlappyBird
                 if (spacePressed || clicked)
                 {
                     _bird.Flap();
+                    _soundManagerFlap.Play(1f, 0f, 0f);
                 }
 
                 _bird.Update((float)gameTime.ElapsedGameTime.TotalSeconds);
@@ -146,41 +147,36 @@ namespace FlappyBird
                 {
                     _gameState = GameState.GameOver;
                     _bird.Dead();
+                    KillBird();
                 }
                 if (_bird.Bounds.Top < 0)
                 {
                     _gameState = GameState.GameOver; 
                     _bird.Dead();
+                    KillBird();
                 }
                 // Check collision with pipes
                 if (_pipeManager.Collision(_bird))
                 {
                     _gameState = GameState.GameOver;
                     _bird.Dead();
+                    KillBird();
                 }
                 _scoreManager.UpdateScore(_bird);
                 // TODO: Implement collision detection with _pipeManager
-            }
-
-            if (_bird.BirdFlapAnswer() == true)
-            {
-                SoundEffectInstance flapInstance = _soundManagerFlap.CreateInstance();
-                flapInstance.Volume = 0.5f; // Set the volume to 50%
-                flapInstance.Play();
-                _bird.BirdFlap = false;
-            }
-            if (_pipeManager.BirdDeathAnswer() == true)
-            {
-                SoundEffectInstance dieInstance = _soundManagerDie.CreateInstance();
-                dieInstance.Volume = 0.5f; // Set the volume to 50%
-                dieInstance.Play();
-                _pipeManager.BirdDeath = false;
             }
 
             // TODO: Add your update logic here
             _previousKeys = keys;
             base.Update(gameTime);
         }
+        private void KillBird()
+        {
+            _gameState = GameState.GameOver;
+            _bird.Dead();
+            _soundManagerDie.Play(0.25f, 0f, 0f); // volume, pitch, pan
+        }
+
         protected override void Draw(GameTime gameTime)
         {
             GraphicsDevice.Clear(Color.CornflowerBlue);
@@ -199,7 +195,7 @@ namespace FlappyBird
             }
 
 
-
+                
             // TODO: Add your drawing code here
             _spriteBatch.DrawString(_font, "Score: " + _scoreManager.GetScore(), new Vector2(10, 10), Color.Black);
             _spriteBatch.DrawString(_font, "High Score: " + _scoreManager.GetHighScore(), new Vector2(10, 40), Color.Black);
