@@ -164,14 +164,13 @@ namespace FlappyBird
                 flapInstance.Play();
                 _bird.BirdFlap = false;
             }
-            //if (_pipeManager.BirdDeathAnswer() == true)
-            //{
-            //    SoundEffectInstance dieInstance = _soundManagerDie.CreateInstance();
-            //    dieInstance.Volume = 0.5f; // Set the volume to 50%
-            //    dieInstance.Play();
-            //    _pipeManager.BirdDeath = false;
-            //}
-            //_soundManager.PlayBirdFlapSound(_soundManagerFlap); 
+            if (_pipeManager.BirdDeathAnswer() == true)
+            {
+                SoundEffectInstance dieInstance = _soundManagerDie.CreateInstance();
+                dieInstance.Volume = 0.5f; // Set the volume to 50%
+                dieInstance.Play();
+                _pipeManager.BirdDeath = false;
+            }
 
             // TODO: Add your update logic here
             _previousKeys = keys;

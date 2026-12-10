@@ -85,9 +85,14 @@ namespace FlappyBird
                 if (bird.Bounds.Intersects(pipe._topHalf) || bird.Bounds.Intersects(pipe._bottomHalf))
                 {
                     return true;
+                    BirdDeath = true;
                 }
             }
             return false;
+        }
+        public bool BirdDeathAnswer()
+        {
+            return BirdDeath;
         }
         public void Reset()
         {
