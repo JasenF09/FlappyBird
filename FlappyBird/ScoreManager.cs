@@ -17,18 +17,13 @@ namespace FlappyBird
 
         public void UpdateScore(Bird bird)
         {
-            var pipes = _pipeManager.GetPipes();
-            if (pipes.Count == 0)
+            foreach (Pipe pipe in _pipeManager.GetPipes())
             {
-                return;
-            }
-
-            Pipe oldest = pipes[0];
-
-            if (!oldest.Scored && oldest.X + 40 < bird.Position.X)
-            {
-                oldest.Scored = true;
-                AddScore();
+                if (!pipe.Scored && pipe.X + 40 < bird.Position.X)
+                {
+                    pipe.Scored = true;
+                    AddScore();
+                }
             }
         }
 

@@ -79,7 +79,6 @@ namespace FlappyBird
                 _velocityY = FlapSpeed;
                 BirdFlap = true;
             }
-                
         }
 
         public void Update(float dt)

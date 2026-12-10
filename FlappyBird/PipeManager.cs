@@ -89,6 +89,11 @@ namespace FlappyBird
             }
             return false;
         }
+        public void Reset()
+        {
+            _pipes.Clear();
+            SpawnPipe();
+        }
 
     }
 }
