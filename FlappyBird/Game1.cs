@@ -50,7 +50,7 @@ namespace FlappyBird
         public Game1()
         {
             _graphics = new GraphicsDeviceManager(this);
-            Content.RootDirectory = "Content";
+            Content.RootDirectory = "Content";  
             IsMouseVisible = true;
 
             _graphics.PreferredBackBufferWidth = Settings.ScreenWidth;
@@ -107,12 +107,16 @@ namespace FlappyBird
             //_soundManager.PlayBirdDeathSound(_soundManagerDie);
             if (_bird.BirdFlapAnswer() == true)
             {
-                _soundManager.PlayBirdFlapSound(_soundManagerFlap);
+                SoundEffectInstance flapInstance = _soundManagerFlap.CreateInstance();
+                flapInstance.Volume = 0.5f; // Set the volume to 50%
+                flapInstance.Play();
                 _bird.BirdFlap = false;
             }
             //if (_pipeManager.BirdDeathAnswer() == true)
             //{
-            //    _soundManager.PlayBirdDeathSound(_soundManagerDie);
+            //    SoundEffectInstance dieInstance = _soundManagerDie.CreateInstance();
+            //    dieInstance.Volume = 0.5f; // Set the volume to 50%
+            //    dieInstance.Play();
             //    _pipeManager.BirdDeath = false;
             //}
             //_soundManager.PlayBirdFlapSound(_soundManagerFlap); 
