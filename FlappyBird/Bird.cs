@@ -35,7 +35,6 @@ namespace FlappyBird
         private bool _isDead;
 
         // Limiters
-        private bool _canFlap = true;
         private bool _canMove = true;
 
         public Bird(Texture2D sheet, Vector2 startPosition)
@@ -62,7 +61,6 @@ namespace FlappyBird
             _frameTimer = 0.1f;
             _rotation = 0f;
             _isDead = false;
-            _canFlap = true;
             _canMove = false;
         }
 
@@ -70,17 +68,16 @@ namespace FlappyBird
         {
             _isDead = true;
             _velocityY = -300f;
-            _canFlap = false;
             _frame = 0;
         }
 
         public void Flap()
         {
-            // A flap replaces the current speed rather than adding to it,
-            if (!_isDead && _canFlap && _canMove)
+            // A flap replaces the current speed rather than adding to it.
+            // Game1 only calls this on the frame the key/button goes down, so no extra limiter is needed.
+            if (!_isDead && _canMove)
             {
                 _velocityY = FlapSpeed;
-                _canFlap = false;  // Prevent multiple flaps from one press
             }
         }
 
@@ -102,10 +99,6 @@ namespace FlappyBird
                 // 3. tilt follows the vertical speed, clamped so it never spins round
                 float tiltDegrees = MathHelper.Clamp(_velocityY * TiltPerSpeed, MaxTiltUp, MaxTiltDown);
                 _rotation = MathHelper.ToRadians(tiltDegrees);
-                
-                // Reset flap flag when falling (allow next flap)
-                if (_velocityY > 0)
-                    _canFlap = true;
             }
 
             // 4. Animation always plays (unless dead)
