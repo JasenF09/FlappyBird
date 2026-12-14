@@ -24,6 +24,13 @@ namespace FlappyBird
         private float _speed = 100f; // Set default speed
         GraphicsDeviceManager _graphics;
 
+        public readonly ScoreManager _scoreManager;
+
+        public PipeManager(ScoreManager scoreManager)
+        {
+            _scoreManager = scoreManager;
+        }
+
         public List<Pipe> GetPipes()
         {
             return _pipes;
@@ -41,6 +48,10 @@ namespace FlappyBird
 
         public void SpawnPipe()
         {
+            if (_scoreManager.GetScore())
+            {
+
+            }
             _gap = 170;
             // Keep the whole gap on screen with a margin above and below
             _gapTop = _random.Next(60, _graphics.PreferredBackBufferHeight - (int)_gap - 60);
