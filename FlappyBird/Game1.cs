@@ -83,8 +83,8 @@ namespace FlappyBird
 
             _pipeSpriteMap = Content.Load<Texture2D>("Pipe");
             _pipeManager = new PipeManager(_graphics, _pipeSpriteMap);
-            _pipeManager.SpawnPipe();
             _scoreManager = new ScoreManager(_pipeManager);
+            _pipeManager.SpawnPipe(_scoreManager.GetScore());
         }
 
         protected override void Update(GameTime gameTime)
@@ -120,12 +120,14 @@ namespace FlappyBird
             if (_gameState == GameState.GameOver)
             {
                 _bird.Update((float)gameTime.ElapsedGameTime.TotalSeconds);
+
                 if (flapPressed || clicked)
                 {
                     _gameState = GameState.Ready;
                     _bird.Reset();
-                    _pipeManager.Reset();
+
                     _scoreManager.ResetScore();
+                    _pipeManager.Reset(_scoreManager.GetScore());
                 }
             }
 
@@ -140,7 +142,7 @@ namespace FlappyBird
                 }
 
                 _bird.Update((float)gameTime.ElapsedGameTime.TotalSeconds);
-                _pipeManager.Update((float)gameTime.ElapsedGameTime.TotalSeconds);
+                _pipeManager.Update(deltaTime, _scoreManager.GetScore());
 
                 // Check if bird fell off the bottom
                 if (_bird.Bounds.Top > _screenHeight)

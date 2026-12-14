@@ -1,15 +1,8 @@
 ﻿using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
-using Microsoft.Xna.Framework.Input;
-using System.IO.Pipelines;
-using System.Net.Mime;
-using Microsoft.Xna.Framework.Media;
 using System;
 using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using static System.Runtime.InteropServices.JavaScript.JSType;
+
 
 namespace FlappyBird
 {
@@ -21,7 +14,9 @@ namespace FlappyBird
         private float _gap; // gap size
         private int _gapTop; // top height of the gap
         private Texture2D _texture;
-        private float _speed = 100f; // Set default speed
+        private const float InitialSpeed = 100f;
+        private float _speed = InitialSpeed;
+        private int _lastSpeedTier;
         GraphicsDeviceManager _graphics;
 
         public readonly ScoreManager _scoreManager;
@@ -46,12 +41,21 @@ namespace FlappyBird
         private float SpawnInterval => Spacing / _speed;
         private float _spawnTimer;
 
-        public void SpawnPipe()
+        private void ApplyScoreSpeed(int score)
         {
-            if (_scoreManager.GetScore())
-            {
+            int speedTier = score / 5;
 
+            if (speedTier > _lastSpeedTier)
+            {
+                _speed += (speedTier - _lastSpeedTier) * 10f;
+                _lastSpeedTier = speedTier;
             }
+        }
+
+        public void SpawnPipe(int score)
+        {
+            ApplyScoreSpeed(score);
+
             _gap = 170;
             // Keep the whole gap on screen with a margin above and below
             _gapTop = _random.Next(60, _graphics.PreferredBackBufferHeight - (int)_gap - 60);
@@ -61,12 +65,13 @@ namespace FlappyBird
             _spawnTimer = 0f;
         }
 
-        public void Update(float deltaTime)
+        public void Update(float deltaTime, int score)
         {
             _spawnTimer += deltaTime;
+
             if (_spawnTimer >= SpawnInterval)
             {
-                SpawnPipe();
+                SpawnPipe(score);
             }
 
             foreach (Pipe pipe in _pipes)
@@ -99,10 +104,13 @@ namespace FlappyBird
             }
             return false;
         }
-        public void Reset()
+        public void Reset(int score)
         {
             _pipes.Clear();
-            SpawnPipe();
+            _speed = InitialSpeed;
+            _lastSpeedTier = 0;
+            _spawnTimer = 0f;
+            SpawnPipe(score);
         }
 
     }
