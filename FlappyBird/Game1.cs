@@ -71,7 +71,7 @@ namespace FlappyBird
         protected override void LoadContent()
         {
             _spriteBatch = new SpriteBatch(GraphicsDevice);
-            _background = new Background(Content.Load<Texture2D>("Sky"), 50f);
+            _background = new Background(Content.Load<Texture2D>("background-day"), 50f);
             _font = Content.Load<SpriteFont>("MyFont");
             _soundManagerDie = Content.Load<SoundEffect>("BirdDie");
             _soundManagerFlap = Content.Load<SoundEffect>("BirdFlap");

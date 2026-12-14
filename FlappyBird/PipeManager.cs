@@ -41,7 +41,7 @@ namespace FlappyBird
 
         public void SpawnPipe()
         {
-            _gap = 170;
+            _gap = 170f; // Set default gap size
             // Keep the whole gap on screen with a margin above and below
             _gapTop = _random.Next(60, _graphics.PreferredBackBufferHeight - (int)_gap - 60);
             // Spawn pipe off the right edge of the screen
