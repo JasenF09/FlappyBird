@@ -138,7 +138,7 @@ namespace FlappyBird
                 if (spacePressed || clicked)
                 {
                     _bird.Flap();
-                    _soundManagerFlap.Play(1f, 0f, 0f);
+                    _soundManagerFlap.Play(0.75f, 0f, 0f);
                 }
 
                 _bird.Update((float)gameTime.ElapsedGameTime.TotalSeconds);
@@ -176,7 +176,7 @@ namespace FlappyBird
         {
             _gameState = GameState.GameOver;
             _bird.Dead();
-            _soundManagerDie.Play(0.25f, 0f, 0f); // volume, pitch, pan
+            _soundManagerDie.Play(0.5f, 0f, 0f); // volume, pitch, pan
         }
 
         protected override void Draw(GameTime gameTime)
