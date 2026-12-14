@@ -48,7 +48,7 @@ namespace FlappyBird
 
         public void SpawnPipe()
         {
-            if (_scoreManager.GetScore())
+            //if (_scoreManager.GetScore())
             {
 
             }
