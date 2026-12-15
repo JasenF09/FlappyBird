@@ -178,14 +178,14 @@ namespace FlappyBird
 
             _bird.Draw(_spriteBatch);
             _pipeManager.Draw(_spriteBatch);
-            if (_gameState == GameState.GameOver)
-            {
-                _spriteBatch.Draw(_gameOver, new Rectangle(0, 0, _screenWidth, _screenHeight), Color.White);
-            }
-            if (_gameState == GameState.Ready)
-            {
-                _spriteBatch.Draw(_readyScreen, new Rectangle(0, 0, _screenWidth, _screenHeight), Color.White);
-            }
+            //if (_gameState == GameState.GameOver)
+            //{
+            //    _spriteBatch.Draw(_gameOver, new Rectangle(0, 0, _screenWidth, _screenHeight), Color.White);
+            //}
+            //if (_gameState == GameState.Ready)
+            //{
+            //    _spriteBatch.Draw(_readyScreen, new Rectangle(0, 0, _screenWidth, _screenHeight), Color.White);
+            //}
 
 
 
@@ -203,6 +203,12 @@ namespace FlappyBird
             string gotext = "GAME      OVER";
             Vector2 gosize = _font.MeasureString(gotext);
             Vector2 gopos = new Vector2((GraphicsDevice.Viewport.Width - gosize.X) / 2f, 40);
+            string rtext = "READY";
+            Vector2 rsize = _font.MeasureString(rtext);
+            Vector2 rpos = new Vector2((GraphicsDevice.Viewport.Width - rsize.X) / 2f, 40);
+            string ctext = "Click      to      Start";
+            Vector2 csize = _font.MeasureString(ctext);
+            Vector2 cpos = new Vector2((GraphicsDevice.Viewport.Width - csize.X) / 2f, 40);
             if (_gameState == GameState.Playing)
             {
                 _spriteBatch.DrawString(_font, text1, pos1 + new Vector2(0, 4), new Color(84, 56, 71));
@@ -219,22 +225,24 @@ namespace FlappyBird
             }
             else if (_gameState == GameState.Ready)
             {
-                _spriteBatch.DrawString(_font, text1, pos1 + new Vector2(0, 4), new Color(84, 56, 71));
-                DrawOutlinedText(_spriteBatch, _font, text1, pos1, Color.White, new Color(84, 56, 71), 2);
+                _spriteBatch.DrawString(_font, rtext, rpos + new Vector2(0, 104), new Color(84, 56, 71));
+                DrawOutlinedText(_spriteBatch, _font, rtext, rpos + new Vector2(0,100), Color.White, new Color(84, 56, 71), 2);
+                _spriteBatch.DrawString(_font, ctext, cpos + new Vector2(0, 454), new Color(84, 56, 71));
+                DrawOutlinedText(_spriteBatch, _font, ctext, cpos + new Vector2(0, 450), Color.White, new Color(84, 56, 71), 2);
             }
             _spriteBatch.End();
 
-            if (_gameState == GameState.Ready)
-            {
-                // Smooth filtering so the tilted text doesn't look jagged
-                _spriteBatch.Begin(samplerState: SamplerState.LinearClamp);
-                DrawStartPrompt(gameTime);
-                _spriteBatch.End();
-            }
+            //if (_gameState == GameState.Ready)
+            //{
+            //    // Smooth filtering so the tilted text doesn't look jagged
+            //    _spriteBatch.Begin(samplerState: SamplerState.LinearClamp);
+            //    DrawStartPrompt(gameTime);
+            //    _spriteBatch.End();
+            //}
 
             base.Draw(gameTime);
         }
-        void DrawOutlinedText(SpriteBatch sb, SpriteFont f, string text, Vector2 pos,
+        private void DrawOutlinedText(SpriteBatch sb, SpriteFont f, string text, Vector2 pos,
                       Color fill, Color outline, int thickness)
         {
             for (int x = -thickness; x <= thickness; x++)
@@ -251,7 +259,7 @@ namespace FlappyBird
         // "CLICK TO START" (same lettering as READY), centred on screen below the bird
         private void DrawStartPrompt(GameTime gameTime)
         {
-            const float width = 340f;                                             // on-screen width
+            const float width = 340f;
             float scale = width / _clickToStart.Width;
 
             Vector2 origin = new Vector2(_clickToStart.Width / 2f, _clickToStart.Height / 2f);

@@ -45,8 +45,8 @@ namespace FlappyBird
         {
             int speedTier = score / 5;
 
-            if (speedTier > 800)
-                speedTier = 800; // Cap the speed tier to prevent excessive speed
+            if (speedTier > 700)
+                speedTier = 700; // Cap the speed tier to prevent excessive speed
             if (speedTier > _lastSpeedTier)
             {
                 _speed += (speedTier - _lastSpeedTier) * 8f;
