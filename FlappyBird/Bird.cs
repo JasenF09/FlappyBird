@@ -21,7 +21,7 @@ namespace FlappyBird
         private const float TiltPerSpeed = 0.15f;    // degrees per px/s
 
         // Hitbox scaling
-        private const int HitboxInset = 4;
+        private const int HitboxInset = 5;
 
         private readonly Texture2D _sheet;
         private Texture2D _deadSheet;
