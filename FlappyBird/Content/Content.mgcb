@@ -13,6 +13,17 @@
 
 #---------------------------------- Content ---------------------------------#
 
+#begin BirdDie.mp3
+/importer:Mp3Importer
+/processor:SoundEffectProcessor
+/processorParam:Quality=Best
+/processorParam:Version=3.8.5.0
+/build:BirdDie.mp3
+
+#begin BirdFlap.mp3
+/importer:Mp3Importer
+/processor:SoundEffectProcessor
+/processorParam:Quality=Best
 #begin ../../../../../Downloads/GameOverScreen.png
 /importer:TextureImporter
 /processor:TextureProcessor
@@ -24,6 +35,7 @@
 /processorParam:MakeSquare=False
 /processorParam:TextureFormat=Color
 /processorParam:Version=3.8.5.0
+/build:BirdFlap.mp3
 /build:../../../../../Downloads/GameOverScreen.png;GameOverScreen.png
 
 #begin background-day.png
