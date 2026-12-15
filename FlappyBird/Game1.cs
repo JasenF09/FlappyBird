@@ -33,6 +33,8 @@ namespace FlappyBird
         private const int _screenWidth = 480;
         private const int _screenHeight = 720; // must match Settings.ScreenHeight (the real window height)
         private Texture2D _gameOver;
+        private Texture2D _readyScreen;
+        private Texture2D _clickToStart;
 
         public enum GameState
         {
@@ -76,6 +78,8 @@ namespace FlappyBird
             _soundManagerDie = Content.Load<SoundEffect>("BirdDie");
             _soundManagerFlap = Content.Load<SoundEffect>("BirdFlap");
             _gameOver = Content.Load<Texture2D>("GameOverScreen");
+            _readyScreen = Content.Load<Texture2D>("ReadyScreen");
+            _clickToStart = Content.Load<Texture2D>("ClickToStart");
 
             _bird = new Bird(Content.Load<Texture2D>("bird"), new Vector2(_screenWidth / 3f, _screenHeight / 2f));
             _birdDeadTexture = Content.Load<Texture2D>("BirdDead");
@@ -178,6 +182,10 @@ namespace FlappyBird
             {
                 _spriteBatch.Draw(_gameOver, new Rectangle(0, 0, _screenWidth, _screenHeight), Color.White);
             }
+            if (_gameState == GameState.Ready)
+            {
+                _spriteBatch.Draw(_readyScreen, new Rectangle(0, 0, _screenWidth, _screenHeight), Color.White);
+            }
 
 
 
@@ -216,6 +224,14 @@ namespace FlappyBird
             }
             _spriteBatch.End();
 
+            if (_gameState == GameState.Ready)
+            {
+                // Smooth filtering so the tilted text doesn't look jagged
+                _spriteBatch.Begin(samplerState: SamplerState.LinearClamp);
+                DrawStartPrompt(gameTime);
+                _spriteBatch.End();
+            }
+
             base.Draw(gameTime);
         }
         void DrawOutlinedText(SpriteBatch sb, SpriteFont f, string text, Vector2 pos,
@@ -230,6 +246,18 @@ namespace FlappyBird
                 }
             }
             sb.DrawString(f, text, pos, fill);
+        }
+
+        // "CLICK TO START" (same lettering as READY), centred on screen below the bird
+        private void DrawStartPrompt(GameTime gameTime)
+        {
+            const float width = 340f;                                             // on-screen width
+            float scale = width / _clickToStart.Width;
+
+            Vector2 origin = new Vector2(_clickToStart.Width / 2f, _clickToStart.Height / 2f);
+            Vector2 position = new Vector2(_screenWidth / 2f, _bird.Position.Y + 110f);
+
+            _spriteBatch.Draw(_clickToStart, position, null, Color.White, 0f, origin, scale, SpriteEffects.None, 0f);
         }
     }
 }

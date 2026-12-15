@@ -101,7 +101,7 @@ namespace FlappyBird
         {
             foreach (Pipe pipe in _pipes)
             {
-                if (bird.Bounds.Intersects(pipe._topHalf) || bird.Bounds.Intersects(pipe._bottomHalf))
+                if (bird.Intersects(pipe._topHalf) || bird.Intersects(pipe._bottomHalf))
                 {
                     return true;
                 }

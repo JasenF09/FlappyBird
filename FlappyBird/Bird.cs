@@ -119,6 +119,55 @@ namespace FlappyBird
             FrameWidth - HitboxInset * 2,
             FrameHeight - HitboxInset * 2);
 
+        // True if the bird's hitbox, rotated to match the drawn tilt, overlaps the rectangle.
+        // Bounds can't be used for this: it never rotates, so when the bird dives nose-down
+        // its unrotated box sticks out past the bird's back and touches pipes too early.
+        public bool Intersects(Rectangle other)
+        {
+            float halfW = (FrameWidth - HitboxInset * 2) / 2f;
+            float halfH = (FrameHeight - HitboxInset * 2) / 2f;
+            Vector2 axisX = new Vector2((float)System.Math.Cos(_rotation), (float)System.Math.Sin(_rotation));
+            Vector2 axisY = new Vector2(-axisX.Y, axisX.X);
+
+            Vector2[] birdCorners =
+            {
+                _position + axisX * -halfW + axisY * -halfH,
+                _position + axisX *  halfW + axisY * -halfH,
+                _position + axisX *  halfW + axisY *  halfH,
+                _position + axisX * -halfW + axisY *  halfH,
+            };
+            Vector2[] rectCorners =
+            {
+                new Vector2(other.Left, other.Top),
+                new Vector2(other.Right, other.Top),
+                new Vector2(other.Right, other.Bottom),
+                new Vector2(other.Left, other.Bottom),
+            };
+
+            // Separating axis test: if the shapes don't overlap on any one of these axes, they don't touch
+            foreach (Vector2 axis in new[] { Vector2.UnitX, Vector2.UnitY, axisX, axisY })
+            {
+                Project(birdCorners, axis, out float birdMin, out float birdMax);
+                Project(rectCorners, axis, out float rectMin, out float rectMax);
+                if (birdMax <= rectMin || rectMax <= birdMin)
+                {
+                    return false;
+                }
+            }
+            return true;
+        }
+
+        private static void Project(Vector2[] corners, Vector2 axis, out float min, out float max)
+        {
+            min = max = Vector2.Dot(corners[0], axis);
+            for (int i = 1; i < corners.Length; i++)
+            {
+                float p = Vector2.Dot(corners[i], axis);
+                if (p < min) min = p;
+                if (p > max) max = p;
+            }
+        }
+
         public void Draw(SpriteBatch spriteBatch)
         {
             Texture2D textureToUse = _isDead ? _deadSheet : _sheet;
