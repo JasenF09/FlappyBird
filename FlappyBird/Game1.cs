@@ -99,17 +99,20 @@ namespace FlappyBird
             // Flap once per press
             KeyboardState keyboard = Keyboard.GetState();
             MouseState mouse = Mouse.GetState();
+            bool UpPressed = keyboard.IsKeyDown(Keys.Up) && _previousKeyboard.IsKeyUp(Keys.Up);
             bool spacePressed = keyboard.IsKeyDown(Keys.Space) && _previousKeyboard.IsKeyUp(Keys.Space);
             bool clicked = mouse.LeftButton == ButtonState.Pressed && _previousMouse.LeftButton == ButtonState.Released;
             _previousKeyboard = keyboard;
             _previousMouse = mouse;
             bool flapPressed = spacePressed;
+            bool flapPressedUp = UpPressed;
+            bool flapPressedMouse = clicked;
 
             if (_gameState == GameState.Ready)
             {
                 _background.Update(gameTime, _screenWidth);
                 _bird.Update((float)gameTime.ElapsedGameTime.TotalSeconds);
-                if (flapPressed || clicked)
+                if (flapPressed || flapPressedUp || flapPressedMouse)
                 {
                     _gameState = GameState.Playing;
                     _bird.EnableMovement();  // Enable physics when playing
@@ -120,7 +123,7 @@ namespace FlappyBird
             {
                 _bird.Update((float)gameTime.ElapsedGameTime.TotalSeconds);
 
-                if (flapPressed || clicked)
+                if (flapPressed || flapPressedUp || flapPressedMouse)
                 {
                     _gameState = GameState.Ready;
                     _bird.Reset();
@@ -134,7 +137,7 @@ namespace FlappyBird
             {
                 _background.Update(gameTime, _screenWidth);
 
-                if (spacePressed || clicked)
+                if (flapPressed || flapPressedUp || flapPressedMouse)
                 {
                     _bird.Flap();
                     _soundManagerFlap.Play(0.75f, 0f, 0f);
