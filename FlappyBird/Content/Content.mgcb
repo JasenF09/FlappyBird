@@ -85,7 +85,7 @@
 /processorParam:PremultiplyAlpha=True
 /processorParam:TextureFormat=Compressed
 /processorParam:Version=3.8.5.0
-/build:File.spritefont;MyFont.spritefont
+/build:File.spritefont;Score.spritefont
 
 #begin flapDOWN.png
 /importer:TextureImporter

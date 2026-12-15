@@ -1,15 +1,16 @@
 ﻿using Microsoft.Xna.Framework;
+using Microsoft.Xna.Framework.Audio;
 using Microsoft.Xna.Framework.Graphics;
 using Microsoft.Xna.Framework.Input;
-using Microsoft.Xna.Framework.Audio;
-using System.Threading;
-using System.Runtime.CompilerServices;
-using System.IO.Pipelines;
-using System.Net.Mime;
 using Microsoft.Xna.Framework.Media;
 using System;
 using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;
+using System.IO.Pipelines;
+using System.Net.Mime;
+using System.Runtime.CompilerServices;
+using System.Threading;
+using static System.Net.Mime.MediaTypeNames;
 
 
 namespace FlappyBird
@@ -71,7 +72,7 @@ namespace FlappyBird
         {
             _spriteBatch = new SpriteBatch(GraphicsDevice);
             _background = new Background(Content.Load<Texture2D>("background-day"), 50f);
-            _font = Content.Load<SpriteFont>("MyFont");
+            _font = Content.Load<SpriteFont>("Score");
             _soundManagerDie = Content.Load<SoundEffect>("BirdDie");
             _soundManagerFlap = Content.Load<SoundEffect>("BirdFlap");
             _gameOver = Content.Load<Texture2D>("GameOverScreen");
@@ -166,14 +167,12 @@ namespace FlappyBird
         protected override void Draw(GameTime gameTime)
         {
             GraphicsDevice.Clear(Color.CornflowerBlue);
-            _spriteBatch.Begin();
+            _spriteBatch.Begin(samplerState: SamplerState.PointClamp);
 
             _background.Draw(_spriteBatch, _screenWidth, _screenHeight);
 
 
             _bird.Draw(_spriteBatch);
-            _spriteBatch.End();
-            _spriteBatch.Begin(samplerState: SamplerState.PointClamp);
             _pipeManager.Draw(_spriteBatch);
             if (_gameState == GameState.GameOver)
             {
@@ -181,13 +180,56 @@ namespace FlappyBird
             }
 
 
-                
+
             // TODO: Add your drawing code here
-            _spriteBatch.DrawString(_font, "Score: " + _scoreManager.GetScore(), new Vector2(10, 10), Color.Black);
-            _spriteBatch.DrawString(_font, "High Score: " + _scoreManager.GetHighScore(), new Vector2(10, 40), Color.Black);
+            GraphicsDevice.Clear(Color.CornflowerBlue);
+            string text1 = _scoreManager.GetScore().ToString();
+            Vector2 size1 = _font.MeasureString(text1);
+            Vector2 pos1 = new Vector2((GraphicsDevice.Viewport.Width - size1.X) / 2f, 40);
+            string text2 = "Score      " + _scoreManager.GetScore().ToString();
+            Vector2 size2 = _font.MeasureString(text2);
+            Vector2 pos2 = new Vector2((GraphicsDevice.Viewport.Width - size2.X) / 2f, 40);
+            string htext = "High      Score      " + _scoreManager.GetHighScore().ToString();
+            Vector2 hsize = _font.MeasureString(htext);
+            Vector2 hpos = new Vector2((GraphicsDevice.Viewport.Width - hsize.X) / 2f, 80);
+            string gotext = "GAME      OVER";
+            Vector2 gosize = _font.MeasureString(gotext);
+            Vector2 gopos = new Vector2((GraphicsDevice.Viewport.Width - gosize.X) / 2f, 40);
+            if (_gameState == GameState.Playing)
+            {
+                _spriteBatch.DrawString(_font, text1, pos1 + new Vector2(0, 4), new Color(84, 56, 71));
+                DrawOutlinedText(_spriteBatch, _font, text1, pos1, Color.White, new Color(84, 56, 71), 2);
+            }
+            else if (_gameState == GameState.GameOver)
+            {
+                _spriteBatch.DrawString(_font, gotext, gopos + new Vector2(0, 104), new Color(84, 56, 71));
+                DrawOutlinedText(_spriteBatch, _font, gotext, gopos + new Vector2(0, 100), new Color(250, 184, 7), new Color(84, 56, 71), 2);
+                _spriteBatch.DrawString(_font, text2, pos2 + new Vector2(0, 424), new Color(84, 56, 71));
+                DrawOutlinedText(_spriteBatch, _font, text2, pos2 + new Vector2(0, 420), Color.White, new Color(84, 56, 71), 2);
+                _spriteBatch.DrawString(_font, htext, hpos + new Vector2(0, 474), new Color(84, 56, 71));
+                DrawOutlinedText(_spriteBatch, _font, htext, hpos + new Vector2(0, 470), Color.White, new Color(84, 56, 71), 2);
+            }
+            else if (_gameState == GameState.Ready)
+            {
+                _spriteBatch.DrawString(_font, text1, pos1 + new Vector2(0, 4), new Color(84, 56, 71));
+                DrawOutlinedText(_spriteBatch, _font, text1, pos1, Color.White, new Color(84, 56, 71), 2);
+            }
             _spriteBatch.End();
 
             base.Draw(gameTime);
+        }
+        void DrawOutlinedText(SpriteBatch sb, SpriteFont f, string text, Vector2 pos,
+                      Color fill, Color outline, int thickness)
+        {
+            for (int x = -thickness; x <= thickness; x++)
+            {
+                for (int y = -thickness; y <= thickness; y++)
+                {
+                    if (x == 0 && y == 0) continue;
+                    sb.DrawString(f, text, pos + new Vector2(x, y), outline);
+                }
+            }
+            sb.DrawString(f, text, pos, fill);
         }
     }
 }
