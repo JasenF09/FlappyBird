@@ -76,6 +76,8 @@ namespace FlappyBird
 
             foreach (Pipe pipe in _pipes)
             {
+                // Keep every pipe at the current speed so faster new pipes don't catch up to older ones
+                pipe.Speed = _speed;
                 pipe.Update(deltaTime);
             }
 

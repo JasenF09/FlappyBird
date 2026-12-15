@@ -13,19 +13,19 @@
 
 #---------------------------------- Content ---------------------------------#
 
-#begin ../../../../../Downloads/BirdDie.mp3
+#begin BirdDie.mp3
 /importer:Mp3Importer
 /processor:SoundEffectProcessor
 /processorParam:Quality=Best
 /processorParam:Version=3.8.5.0
-/build:../../../../../Downloads/BirdDie.mp3;BirdDie.mp3
+/build:BirdDie.mp3
 
-#begin ../../../../../Downloads/BirdFlap.mp3
+#begin BirdFlap.mp3
 /importer:Mp3Importer
 /processor:SoundEffectProcessor
 /processorParam:Quality=Best
 /processorParam:Version=3.8.5.0
-/build:../../../../../Downloads/BirdFlap.mp3;BirdFlap.mp3
+/build:BirdFlap.mp3
 
 #begin background-day.png
 /importer:TextureImporter

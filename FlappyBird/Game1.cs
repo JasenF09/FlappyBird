@@ -30,7 +30,7 @@ namespace FlappyBird
         private KeyboardState _previousKeyboard;
         private MouseState _previousMouse;
         private const int _screenWidth = 480;
-        private const int _screenHeight = 750;
+        private const int _screenHeight = 720; // must match Settings.ScreenHeight (the real window height)
         private Texture2D _gameOver;
 
         public enum GameState
@@ -41,7 +41,6 @@ namespace FlappyBird
         }
         private Texture2D _birdDeadTexture;
         private GameState _gameState = GameState.Ready;
-        private KeyboardState _previousKeys;
 
         public static class Settings
         {
@@ -100,11 +99,7 @@ namespace FlappyBird
             bool clicked = mouse.LeftButton == ButtonState.Pressed && _previousMouse.LeftButton == ButtonState.Released;
             _previousKeyboard = keyboard;
             _previousMouse = mouse;
-
-            
-            KeyboardState keys = Keyboard.GetState();
-            float dt = (float)gameTime.ElapsedGameTime.TotalSeconds;
-            bool flapPressed = (keys.IsKeyDown(Keys.Space) && !_previousKeys.IsKeyDown(Keys.Space));
+            bool flapPressed = spacePressed;
 
             if (_gameState == GameState.Ready)
             {
@@ -144,32 +139,18 @@ namespace FlappyBird
                 _bird.Update((float)gameTime.ElapsedGameTime.TotalSeconds);
                 _pipeManager.Update(deltaTime, _scoreManager.GetScore());
 
-                // Check if bird fell off the bottom
-                if (_bird.Bounds.Top > _screenHeight)
+                // Die once if the bird leaves the screen (top or bottom) or hits a pipe
+                bool offScreen = _bird.Bounds.Top > _screenHeight || _bird.Bounds.Top < 0;
+                if (offScreen || _pipeManager.Collision(_bird))
                 {
-                    _gameState = GameState.GameOver;
-                    _bird.Dead();
                     KillBird();
                 }
-                if (_bird.Bounds.Top < 0)
+                else
                 {
-                    _gameState = GameState.GameOver; 
-                    _bird.Dead();
-                    KillBird();
+                    _scoreManager.UpdateScore(_bird);
                 }
-                // Check collision with pipes
-                if (_pipeManager.Collision(_bird))
-                {
-                    _gameState = GameState.GameOver;
-                    _bird.Dead();
-                    KillBird();
-                }
-                _scoreManager.UpdateScore(_bird);
-                // TODO: Implement collision detection with _pipeManager
             }
 
-            // TODO: Add your update logic here
-            _previousKeys = keys;
             base.Update(gameTime);
         }
         private void KillBird()

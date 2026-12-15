@@ -48,6 +48,7 @@ namespace FlappyBird
         private const int TileSize = 32 * (int)Scale; // 64px on screen
 
         public float X => _position.X;
+        public float Speed { get => _speed; set => _speed = value; }
         public bool IsOffScreen => _position.X + TileSize < 0;
 
         public void Update(float deltaTime)
