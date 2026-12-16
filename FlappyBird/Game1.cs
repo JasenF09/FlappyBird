@@ -209,6 +209,9 @@ namespace FlappyBird
             string ctext = "Click      to      Start";
             Vector2 csize = _font.MeasureString(ctext);
             Vector2 cpos = new Vector2((GraphicsDevice.Viewport.Width - csize.X) / 2f, 40);
+            string mtext = "Medal      " + _scoreManager.GetMedal();
+            Vector2 msize = _font.MeasureString(mtext);
+            Vector2 mpos = new Vector2((GraphicsDevice.Viewport.Width - msize.X) / 2f, 40);
             if (_gameState == GameState.Playing)
             {
                 _spriteBatch.DrawString(_font, text1, pos1 + new Vector2(0, 4), new Color(84, 56, 71));
@@ -222,6 +225,8 @@ namespace FlappyBird
                 DrawOutlinedText(_spriteBatch, _font, text2, pos2 + new Vector2(0, 420), Color.White, new Color(84, 56, 71), 2);
                 _spriteBatch.DrawString(_font, htext, hpos + new Vector2(0, 474), new Color(84, 56, 71));
                 DrawOutlinedText(_spriteBatch, _font, htext, hpos + new Vector2(0, 470), Color.White, new Color(84, 56, 71), 2);
+                _spriteBatch.DrawString(_font, mtext, mpos + new Vector2(0, 604), new Color(84, 56, 71));
+                DrawOutlinedText(_spriteBatch, _font, mtext, mpos + new Vector2(0, 600), Color.White, new Color(84, 56, 71), 2);
             }
             else if (_gameState == GameState.Ready)
             {

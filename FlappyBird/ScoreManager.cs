@@ -6,6 +6,7 @@ namespace FlappyBird
 {
     internal class ScoreManager
     {
+        public string _medal;
         private int _score;
         private int _highScore;
         public readonly PipeManager _pipeManager;
@@ -27,6 +28,29 @@ namespace FlappyBird
             }
         }
 
+        public string GetMedal()
+        {
+            if (_score >= 10 && _score < 20)
+            {
+                return "Bronze";
+            }
+            else if (_score >= 20 && _score < 30)
+            {
+                return "Silver";
+            }
+            else if (_score >= 30)
+            {
+                return "Gold";
+            }
+            else if (_score >=40)
+            {
+                return "Platinum";
+            }
+            else
+            {
+                return "No      Medal";
+            }
+        }
         public void AddScore()
         {
             _score++;
