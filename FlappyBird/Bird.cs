@@ -6,9 +6,9 @@ namespace FlappyBird
     internal class Bird
     {
         // Sprite sheet
-        private const int FrameWidth = 48;
-        private const int FrameHeight = 34;
-        private const int FrameCount = 4;
+        public const int FrameWidth = 48;
+        public const int FrameHeight = 34;
+        public const int FrameCount = 4;
         private const float FrameTime = 0.1f;        // seconds per animation frame
 
         private const float Gravity = 1200f;         // px/s^2, + is down

@@ -28,6 +28,9 @@ namespace FlappyBird
         private SoundEffect _soundManagerDie;
         private SoundEffect _soundManagerFlap;
         private Bird _bird;
+        private Flock _flock;
+        private Gore _gore;
+        private SkyPlane _plane;
         private KeyboardState _previousKeyboard;
         private MouseState _previousMouse;
         private const int _screenWidth = 480;
@@ -73,7 +76,7 @@ namespace FlappyBird
         protected override void LoadContent()
         {
             _spriteBatch = new SpriteBatch(GraphicsDevice);
-            _background = new Background(Content.Load<Texture2D>("background-day"), 50f);
+            _background = new Background(Content.Load<Texture2D>("background-day"), Flock.SkyScrollSpeed);
             _font = Content.Load<SpriteFont>("Score");
             _soundManagerDie = Content.Load<SoundEffect>("BirdDie");
             _soundManagerFlap = Content.Load<SoundEffect>("BirdFlap");
@@ -81,8 +84,12 @@ namespace FlappyBird
             _readyScreen = Content.Load<Texture2D>("ReadyScreen");
             _clickToStart = Content.Load<Texture2D>("ClickToStart");
 
-            _bird = new Bird(Content.Load<Texture2D>("bird"), new Vector2(_screenWidth / 3f, _screenHeight / 2f));
+            Texture2D birdSheet = Content.Load<Texture2D>("bird");
+            _bird = new Bird(birdSheet, new Vector2(_screenWidth / 3f, _screenHeight / 2f));
+            _flock = new Flock(birdSheet, _screenWidth, _screenHeight);
             _birdDeadTexture = Content.Load<Texture2D>("BirdDead");
+            _gore = new Gore(GraphicsDevice, _flock.Sheet, Flock.Haze(_birdDeadTexture), _screenHeight);
+            _plane = new SkyPlane(GraphicsDevice, _flock, _gore, _screenWidth, _screenHeight);
             _bird.SetDeadTexture(_birdDeadTexture);
 
             _pipeSpriteMap = Content.Load<Texture2D>("Pipe");
@@ -105,6 +112,11 @@ namespace FlappyBird
             bool clicked = mouse.LeftButton == ButtonState.Pressed && _previousMouse.LeftButton == ButtonState.Released;
             _previousKeyboard = keyboard;
             _previousMouse = mouse;
+            // The sky only scrolls while Ready/Playing; far-away things drift with it (parallax)
+            bool skyScrolling = _gameState != GameState.GameOver;
+            _flock.Update(deltaTime, skyScrolling);
+            _plane.Update(deltaTime);
+            _gore.Update(deltaTime, skyScrolling ? Flock.SkyScrollSpeed * 0.5f : 0f);
             bool flapPressed = spacePressed;
             bool flapPressedUp = UpPressed;
             bool flapPressedMouse = clicked;
@@ -174,6 +186,10 @@ namespace FlappyBird
             _spriteBatch.Begin(samplerState: SamplerState.PointClamp);
 
             _background.Draw(_spriteBatch, _screenWidth, _screenHeight);
+            _flock.Draw(_spriteBatch);
+            _gore.DrawBehind(_spriteBatch);   // engine smoke
+            _plane.Draw(_spriteBatch);
+            _gore.Draw(_spriteBatch);         // blood, feathers, bird pieces, fire
 
 
             _bird.Draw(_spriteBatch);
