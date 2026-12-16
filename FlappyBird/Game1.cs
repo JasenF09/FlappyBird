@@ -40,6 +40,7 @@ namespace FlappyBird
         {
             Ready,
             Playing,
+            Paused,
             GameOver
         }
         private Texture2D _birdDeadTexture;
@@ -103,11 +104,28 @@ namespace FlappyBird
             bool UpPressed = keyboard.IsKeyDown(Keys.Up) && _previousKeyboard.IsKeyUp(Keys.Up);
             bool spacePressed = keyboard.IsKeyDown(Keys.Space) && _previousKeyboard.IsKeyUp(Keys.Space);
             bool clicked = mouse.LeftButton == ButtonState.Pressed && _previousMouse.LeftButton == ButtonState.Released;
+            bool pausePressed = (keyboard.IsKeyDown(Keys.P) && _previousKeyboard.IsKeyUp(Keys.P))
+                             || (keyboard.IsKeyDown(Keys.Enter) && _previousKeyboard.IsKeyUp(Keys.Enter));
             _previousKeyboard = keyboard;
             _previousMouse = mouse;
             bool flapPressed = spacePressed;
             bool flapPressedUp = UpPressed;
             bool flapPressedMouse = clicked;
+
+            // Pause: P or Enter while playing, or automatically when the window loses focus.
+            // Nothing updates while paused, so the bird, pipes and background freeze in place.
+            if (_gameState == GameState.Playing && (pausePressed || !IsActive))
+            {
+                _gameState = GameState.Paused;
+            }
+            else if (_gameState == GameState.Paused && IsActive)
+            {
+                // P/Enter resumes; a flap or click resumes and flaps straight away (handled below)
+                if (pausePressed || flapPressed || flapPressedUp || flapPressedMouse)
+                {
+                    _gameState = GameState.Playing;
+                }
+            }
 
             if (_gameState == GameState.Ready)
             {
@@ -207,6 +225,12 @@ namespace FlappyBird
             Vector2 rsize = _font.MeasureString(rtext);
             Vector2 rpos = new Vector2((GraphicsDevice.Viewport.Width - rsize.X) / 2f, 40);
             string ctext = "Click      to      Start";
+            string ptext = "PAUSED";
+            Vector2 psize = _font.MeasureString(ptext);
+            Vector2 ppos = new Vector2((GraphicsDevice.Viewport.Width - psize.X) / 2f, 40);
+            string prtext = "Click      to      Resume";
+            Vector2 prsize = _font.MeasureString(prtext);
+            Vector2 prpos = new Vector2((GraphicsDevice.Viewport.Width - prsize.X) / 2f, 40);
             Vector2 csize = _font.MeasureString(ctext);
             Vector2 cpos = new Vector2((GraphicsDevice.Viewport.Width - csize.X) / 2f, 40);
             string mtext = "Medal      " + _scoreManager.GetMedal();
@@ -216,6 +240,16 @@ namespace FlappyBird
             {
                 _spriteBatch.DrawString(_font, text1, pos1 + new Vector2(0, 4), new Color(84, 56, 71));
                 DrawOutlinedText(_spriteBatch, _font, text1, pos1, Color.White, new Color(84, 56, 71), 2);
+            }
+            else if (_gameState == GameState.Paused)
+            {
+                // Same layout as READY: title up top, prompt below the bird, score kept visible
+                _spriteBatch.DrawString(_font, text1, pos1 + new Vector2(0, 4), new Color(84, 56, 71));
+                DrawOutlinedText(_spriteBatch, _font, text1, pos1, Color.White, new Color(84, 56, 71), 2);
+                _spriteBatch.DrawString(_font, ptext, ppos + new Vector2(0, 104), new Color(84, 56, 71));
+                DrawOutlinedText(_spriteBatch, _font, ptext, ppos + new Vector2(0, 100), Color.White, new Color(84, 56, 71), 2);
+                _spriteBatch.DrawString(_font, prtext, prpos + new Vector2(0, 454), new Color(84, 56, 71));
+                DrawOutlinedText(_spriteBatch, _font, prtext, prpos + new Vector2(0, 450), Color.White, new Color(84, 56, 71), 2);
             }
             else if (_gameState == GameState.GameOver)
             {
