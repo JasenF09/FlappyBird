@@ -42,7 +42,7 @@ namespace FlappyBird
             {
                 return "Gold";
             }
-            else if (_score >=40)
+            else if (_score >= 40)
             {
                 return "Platinum";
             }
