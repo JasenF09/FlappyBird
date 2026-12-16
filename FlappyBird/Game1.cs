@@ -159,7 +159,7 @@ namespace FlappyBird
                 if (flapPressed || flapPressedUp || flapPressedMouse)
                 {
                     _bird.Flap();
-                    _soundManagerFlap.Play(0.75f, 0f, 0f);
+                    _soundManagerFlap.Play(0.5f, 0f, 0f);
                 }
 
                 _bird.Update((float)gameTime.ElapsedGameTime.TotalSeconds);
