@@ -24,6 +24,7 @@ namespace FlappyBird
         private Background _background;
         private ScoreManager _scoreManager;
         private SpriteFont _font;
+        private SpriteFont _fontGO;
         private SoundManager _soundManager = new SoundManager();
         private SoundEffect _soundManagerDie;
         private SoundEffect _soundManagerFlap;
@@ -35,6 +36,7 @@ namespace FlappyBird
         private Texture2D _gameOver;
         private Texture2D _readyScreen;
         private Texture2D _clickToStart;
+        private Texture2D _scorePanel;
 
         public enum GameState
         {
@@ -73,9 +75,12 @@ namespace FlappyBird
 
         protected override void LoadContent()
         {
+
             _spriteBatch = new SpriteBatch(GraphicsDevice);
             _background = new Background(Content.Load<Texture2D>("background-day"), 50f);
             _font = Content.Load<SpriteFont>("Score");
+            _fontGO = Content.Load<SpriteFont>("GameOverFont");
+            _scorePanel = Content.Load<Texture2D>("ScorePanel");
             _soundManagerDie = Content.Load<SoundEffect>("BirdDie");
             _soundManagerFlap = Content.Load<SoundEffect>("BirdFlap");
             _gameOver = Content.Load<Texture2D>("GameOverScreen");
@@ -159,7 +164,7 @@ namespace FlappyBird
                 if (flapPressed || flapPressedUp || flapPressedMouse)
                 {
                     _bird.Flap();
-                    _soundManagerFlap.Play(0.5f, 0f, 0f);
+                    _soundManagerFlap.Play(0.4f, 0f, 0f); // volume, pitch, pan
                 }
 
                 _bird.Update((float)gameTime.ElapsedGameTime.TotalSeconds);
@@ -212,20 +217,20 @@ namespace FlappyBird
             string text1 = _scoreManager.GetScore().ToString();
             Vector2 size1 = _font.MeasureString(text1);
             Vector2 pos1 = new Vector2((GraphicsDevice.Viewport.Width - size1.X) / 2f, 40);
-            string text2 = "Score      " + _scoreManager.GetScore().ToString();
+            string text2 = "Score " + _scoreManager.GetScore().ToString();
             Vector2 size2 = _font.MeasureString(text2);
             Vector2 pos2 = new Vector2((GraphicsDevice.Viewport.Width - size2.X) / 2f, 40);
-            string htext = "High      Score      " + _scoreManager.GetHighScore().ToString();
+            string htext = "High Score " + _scoreManager.GetHighScore().ToString();
             Vector2 hsize = _font.MeasureString(htext);
             Vector2 hpos = new Vector2((GraphicsDevice.Viewport.Width - hsize.X) / 2f, 80);
-            string gotext = "GAME      OVER";
+            string gotext = "Game    Over";
             Vector2 gosize = _font.MeasureString(gotext);
             Vector2 gopos = new Vector2((GraphicsDevice.Viewport.Width - gosize.X) / 2f, 40);
-            string rtext = "READY";
+            string rtext = "Get      Ready!";
             Vector2 rsize = _font.MeasureString(rtext);
             Vector2 rpos = new Vector2((GraphicsDevice.Viewport.Width - rsize.X) / 2f, 40);
             string ctext = "Click      to      Start";
-            string ptext = "PAUSED";
+            string ptext = "Paused";
             Vector2 psize = _font.MeasureString(ptext);
             Vector2 ppos = new Vector2((GraphicsDevice.Viewport.Width - psize.X) / 2f, 40);
             string prtext = "Click      to      Resume";
@@ -233,9 +238,10 @@ namespace FlappyBird
             Vector2 prpos = new Vector2((GraphicsDevice.Viewport.Width - prsize.X) / 2f, 40);
             Vector2 csize = _font.MeasureString(ctext);
             Vector2 cpos = new Vector2((GraphicsDevice.Viewport.Width - csize.X) / 2f, 40);
-            string mtext = "Medal      " + _scoreManager.GetMedal();
+            string mtext = "Medal";
             Vector2 msize = _font.MeasureString(mtext);
             Vector2 mpos = new Vector2((GraphicsDevice.Viewport.Width - msize.X) / 2f, 40);
+            Vector2 SPpos = new Vector2((GraphicsDevice.Viewport.Width - 452) / 2f, 40);
             if (_gameState == GameState.Playing)
             {
                 _spriteBatch.DrawString(_font, text1, pos1 + new Vector2(0, 4), new Color(84, 56, 71));
@@ -253,14 +259,18 @@ namespace FlappyBird
             }
             else if (_gameState == GameState.GameOver)
             {
-                _spriteBatch.DrawString(_font, gotext, gopos + new Vector2(0, 104), new Color(84, 56, 71));
-                DrawOutlinedText(_spriteBatch, _font, gotext, gopos + new Vector2(0, 100), new Color(250, 184, 7), new Color(84, 56, 71), 2);
-                _spriteBatch.DrawString(_font, text2, pos2 + new Vector2(0, 424), new Color(84, 56, 71));
-                DrawOutlinedText(_spriteBatch, _font, text2, pos2 + new Vector2(0, 420), Color.White, new Color(84, 56, 71), 2);
-                _spriteBatch.DrawString(_font, htext, hpos + new Vector2(0, 474), new Color(84, 56, 71));
-                DrawOutlinedText(_spriteBatch, _font, htext, hpos + new Vector2(0, 470), Color.White, new Color(84, 56, 71), 2);
-                _spriteBatch.DrawString(_font, mtext, mpos + new Vector2(0, 604), new Color(84, 56, 71));
-                DrawOutlinedText(_spriteBatch, _font, mtext, mpos + new Vector2(0, 600), Color.White, new Color(84, 56, 71), 2);
+                _spriteBatch.DrawString(_font, gotext, gopos + new Vector2(0, 54), new Color(84, 56, 71));
+                DrawOutlinedText(_spriteBatch, _font, gotext, gopos + new Vector2(0, 50), new Color(250, 184, 7), new Color(84, 56, 71), 2);
+                _spriteBatch.Draw(_scorePanel, SPpos + new Vector2(0, 250), Color.White);
+                _spriteBatch.DrawString(_fontGO, text2, pos2 + new Vector2(140, 291), new Color(251, 250, 171));
+                _spriteBatch.DrawString(_fontGO, text2, pos2 + new Vector2(140, 290), new Color(253, 114, 81));
+                //DrawOutlinedText(_spriteBatch, _fontGO, text2, pos2 + new Vector2(140, 290), new Color(253, 114, 81), new Color(84, 56, 71), 2);
+                _spriteBatch.DrawString(_fontGO, htext, hpos + new Vector2(140, 341), new Color(251, 250, 171));
+                _spriteBatch.DrawString(_fontGO, htext, hpos + new Vector2(140, 340), new Color(253, 114, 81));
+                //DrawOutlinedText(_spriteBatch, _fontGO, htext, hpos + new Vector2(140, 340), new Color(253, 114, 81), new Color(84, 56, 71), 2);
+                _spriteBatch.DrawString(_fontGO, mtext, mpos + new Vector2(-89, 281), new Color(251, 250, 171));
+                _spriteBatch.DrawString(_fontGO, mtext, mpos + new Vector2(-89, 280), new Color(253, 114, 81));
+                //DrawOutlinedText(_spriteBatch, _fontGO, mtext, mpos + new Vector2(-89, 280), new Color(253, 114, 81), new Color(84, 56, 71), 2);
             }
             else if (_gameState == GameState.Ready)
             {

@@ -29,19 +29,19 @@ namespace FlappyBird
 
         public string GetMedal()
         {
-            if (_score >= 10 && _score < 20)
+            if (_highScore >= 10 && _highScore < 20)
             {
                 return "Bronze";
             }
-            else if (_score >= 20 && _score < 30)
+            else if (_highScore >= 20 && _highScore < 30)
             {
                 return "Silver";
             }
-            else if (_score >= 30 && _score < 40)
+            else if (_highScore >= 30 && _highScore < 40)
             {
                 return "Gold";
             }
-            else if (_score >= 40)
+            else if (_highScore >= 40)
             {
                 return "Platinum";
             }
