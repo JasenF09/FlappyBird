@@ -284,7 +284,7 @@ namespace FlappyBird
                 string medal = _scoreManager.GetMedal();
 
                 // The empty circle on the score panel (x, y, width, height)
-                Rectangle circle = new Rectangle(31, 380, 152, 80);
+                Rectangle circle = new Rectangle(32, 380, 152, 80);
 
                 if (medal == "Gold")
                 {

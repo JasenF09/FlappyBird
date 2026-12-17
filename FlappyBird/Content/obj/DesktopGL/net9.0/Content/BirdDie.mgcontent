@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <PipelineBuildEvent xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
-  <SourceFile>C:/Users/david/source/repos/FlappyBird/FlappyBird/Content/BirdDie.mp3</SourceFile>
-  <SourceTime>2026-12-16T23:08:57.2560507+00:00</SourceTime>
-  <DestFile>C:/Users/david/source/repos/FlappyBird/FlappyBird/Content/bin/DesktopGL/Content/BirdDie.xnb</DestFile>
-  <DestTime>2026-12-16T23:09:03.6850202+00:00</DestTime>
+  <SourceFile>C:/Users/Domas/source/repos/FlappyBird/FlappyBird/Content/BirdDie.mp3</SourceFile>
+  <SourceTime>2026-12-17T08:13:08.8150835+00:00</SourceTime>
+  <DestFile>C:/Users/Domas/source/repos/FlappyBird/FlappyBird/Content/bin/DesktopGL/Content/BirdDie.xnb</DestFile>
+  <DestTime>2026-12-17T08:13:18.2262222+00:00</DestTime>
   <Importer>Mp3Importer</Importer>
   <ImporterTime>2026-07-15T17:21:24+01:00</ImporterTime>
   <Processor>SoundEffectProcessor</Processor>
