@@ -6,7 +6,7 @@ namespace FlappyBird
     internal class Background
     {
         // Day/night cycle
-        private const float HoldTime = 10f;
+        private const float HoldTime = 20f;
         private const float FadeTime = 2f;
         private const float CycleLength = (HoldTime + FadeTime) * 2f;
 
