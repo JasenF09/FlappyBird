@@ -168,13 +168,15 @@ namespace FlappyBird
             }
         }
 
-        public void Draw(SpriteBatch spriteBatch)
+        public void Draw(SpriteBatch spriteBatch) => Draw(spriteBatch, Color.White);
+
+        public void Draw(SpriteBatch spriteBatch, Color tint)
         {
             Texture2D textureToUse = _isDead ? _deadSheet : _sheet;
             Rectangle source = new Rectangle(_frame * FrameWidth, 0, FrameWidth, FrameHeight);
             Vector2 origin = new Vector2(FrameWidth / 2f, FrameHeight / 2f);
             spriteBatch.Draw(textureToUse, _position, source,
-                Color.White, _rotation, origin, 1f,
+                tint, _rotation, origin, 1f,
                 SpriteEffects.None, 0f);
         }
     }

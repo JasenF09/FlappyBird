@@ -78,7 +78,7 @@ namespace FlappyBird
         {
 
             _spriteBatch = new SpriteBatch(GraphicsDevice);
-            _background = new Background(Content.Load<Texture2D>("background-day"), 50f);
+            _background = new Background(Content.Load<Texture2D>("background-day"), Content.Load<Texture2D>("background-night"), 50f);
             _font = Content.Load<SpriteFont>("Score");
             _fontGO = Content.Load<SpriteFont>("GameOverFont");
             _scorePanel = Content.Load<Texture2D>("ScorePanel");
@@ -133,6 +133,12 @@ namespace FlappyBird
                 {
                     _gameState = GameState.Playing;
                 }
+            }
+
+            // Day/night keeps turning on every screen except Paused
+            if (_gameState != GameState.Paused)
+            {
+                _background.UpdateCycle(gameTime);
             }
 
             if (_gameState == GameState.Ready)
@@ -208,8 +214,9 @@ namespace FlappyBird
             _background.Draw(_spriteBatch, _screenWidth, _screenHeight);
 
 
-            _bird.Draw(_spriteBatch);
-            _pipeManager.Draw(_spriteBatch);
+            Color worldTint = _background.Tint;
+            _bird.Draw(_spriteBatch, worldTint);
+            _pipeManager.Draw(_spriteBatch, worldTint);
             //if (_gameState == GameState.GameOver)
             //{
             //    _spriteBatch.Draw(_gameOver, new Rectangle(0, 0, _screenWidth, _screenHeight), Color.White);

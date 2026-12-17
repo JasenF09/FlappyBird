@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <PipelineBuildEvent xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
-  <SourceFile>C:/Users/david/source/repos/FlappyBird/FlappyBird/Content/Medals.png</SourceFile>
-  <SourceTime>2026-12-16T23:35:48.5622697+00:00</SourceTime>
-  <DestFile>C:/Users/david/source/repos/FlappyBird/FlappyBird/Content/bin/DesktopGL/Medals.xnb</DestFile>
-  <DestTime>2026-12-16T23:36:43.8869688+00:00</DestTime>
+  <SourceFile>C:/Users/jasen/source/repos/FlappyBird/FlappyBird/Content/Medals.png</SourceFile>
+  <SourceTime>2026-12-17T11:25:10.5870525+00:00</SourceTime>
+  <DestFile>C:/Users/jasen/source/repos/FlappyBird/FlappyBird/Content/bin/DesktopGL/Medals.xnb</DestFile>
+  <DestTime>2026-12-17T11:31:18.6656166+00:00</DestTime>
   <Importer>TextureImporter</Importer>
   <ImporterTime>2026-07-15T17:21:24+01:00</ImporterTime>
   <Processor>TextureProcessor</Processor>

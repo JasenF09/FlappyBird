@@ -88,11 +88,13 @@ namespace FlappyBird
         }
         // is recycled to just behind the last pipe, new gap
 
-        public void Draw(SpriteBatch spriteBatch)
+        public void Draw(SpriteBatch spriteBatch) => Draw(spriteBatch, Color.White);
+
+        public void Draw(SpriteBatch spriteBatch, Color tint)
         {
             foreach (Pipe pipe in _pipes)
             {
-                pipe.Draw(spriteBatch);
+                pipe.Draw(spriteBatch, tint);
             }
         }
 
