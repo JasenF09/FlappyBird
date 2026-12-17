@@ -16,6 +16,7 @@ namespace FlappyBird
         private Texture2D _texture;
         private const float InitialSpeed = 100f;
         private float _speed = InitialSpeed;
+        private int _lastGapTop = 200;
         private int _lastSpeedTier;
         GraphicsDeviceManager _graphics;
 
@@ -45,8 +46,8 @@ namespace FlappyBird
         {
             int speedTier = score / 5;
 
-            if (speedTier > 700)
-                speedTier = 700; // Cap the speed tier to prevent excessive speed
+            if (speedTier > 75)
+                speedTier = 75; // top speed is 100 + 75 * 8 = 700  
             if (speedTier > _lastSpeedTier)
             {
                 _speed += (speedTier - _lastSpeedTier) * 8f;
@@ -60,7 +61,16 @@ namespace FlappyBird
 
             _gap = 170;
             // Keep the whole gap on screen with a margin above and below
-            _gapTop = _random.Next(60, _graphics.PreferredBackBufferHeight - (int)_gap - 60);
+            int lowest = _graphics.PreferredBackBufferHeight - (int)_gap - 30;
+
+            int maxUp = (int)(50000 / _speed);   // lower this if climbs are impossible
+            int maxDown = (int)(90000 / _speed); // raise this for more variance
+
+            int min = Math.Max(30, _lastGapTop - maxUp);
+            int max = Math.Min(lowest, _lastGapTop + maxDown);
+
+            _gapTop = _random.Next(min, max + 1);
+            _lastGapTop = _gapTop;
             // Spawn pipe off the right edge of the screen
             Pipe pipe = new Pipe(_texture, _speed, _graphics, _gapTop, _gap, _graphics.PreferredBackBufferWidth);
             _pipes.Add(pipe);

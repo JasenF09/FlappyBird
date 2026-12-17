@@ -4,20 +4,20 @@
   <Platform>DesktopGL</Platform>
   <Config />
   <SourceFiles>
-    <File>C:/Users/jasen/source/repos/FlappyBird/FlappyBird/Content/background-day.png</File>
-    <File>C:/Users/jasen/source/repos/FlappyBird/FlappyBird/Content/background-night.png</File>
-    <File>C:/Users/jasen/source/repos/FlappyBird/FlappyBird/Content/bird.png</File>
-    <File>C:/Users/jasen/source/repos/FlappyBird/FlappyBird/Content/BirdDead.png</File>
-    <File>C:/Users/jasen/source/repos/FlappyBird/FlappyBird/Content/BirdDie.mp3</File>
-    <File>C:/Users/jasen/source/repos/FlappyBird/FlappyBird/Content/BirdFlap.mp3</File>
-    <File>C:/Users/jasen/source/repos/FlappyBird/FlappyBird/Content/ClickToStart.png</File>
-    <File>C:/Users/jasen/source/repos/FlappyBird/FlappyBird/Content/File.spritefont</File>
-    <File>C:/Users/jasen/source/repos/FlappyBird/FlappyBird/Content/GameOverFont.spritefont</File>
-    <File>C:/Users/jasen/source/repos/FlappyBird/FlappyBird/Content/GameOverScreen.png</File>
-    <File>C:/Users/jasen/source/repos/FlappyBird/FlappyBird/Content/Medals.png</File>
-    <File>C:/Users/jasen/source/repos/FlappyBird/FlappyBird/Content/Pipe.png</File>
-    <File>C:/Users/jasen/source/repos/FlappyBird/FlappyBird/Content/ReadyScreen.png</File>
-    <File>C:/Users/jasen/source/repos/FlappyBird/FlappyBird/Content/ScorePanel.png</File>
+    <File>C:/Users/Domas/source/repos/FlappyBird/FlappyBird/Content/background-day.png</File>
+    <File>C:/Users/Domas/source/repos/FlappyBird/FlappyBird/Content/background-night.png</File>
+    <File>C:/Users/Domas/source/repos/FlappyBird/FlappyBird/Content/bird.png</File>
+    <File>C:/Users/Domas/source/repos/FlappyBird/FlappyBird/Content/BirdDead.png</File>
+    <File>C:/Users/Domas/source/repos/FlappyBird/FlappyBird/Content/BirdDie.mp3</File>
+    <File>C:/Users/Domas/source/repos/FlappyBird/FlappyBird/Content/BirdFlap.mp3</File>
+    <File>C:/Users/Domas/source/repos/FlappyBird/FlappyBird/Content/ClickToStart.png</File>
+    <File>C:/Users/Domas/source/repos/FlappyBird/FlappyBird/Content/File.spritefont</File>
+    <File>C:/Users/Domas/source/repos/FlappyBird/FlappyBird/Content/GameOverFont.spritefont</File>
+    <File>C:/Users/Domas/source/repos/FlappyBird/FlappyBird/Content/GameOverScreen.png</File>
+    <File>C:/Users/Domas/source/repos/FlappyBird/FlappyBird/Content/Medals.png</File>
+    <File>C:/Users/Domas/source/repos/FlappyBird/FlappyBird/Content/Pipe.png</File>
+    <File>C:/Users/Domas/source/repos/FlappyBird/FlappyBird/Content/ReadyScreen.png</File>
+    <File>C:/Users/Domas/source/repos/FlappyBird/FlappyBird/Content/ScorePanel.png</File>
   </SourceFiles>
   <DestFiles>
     <File xsi:nil="true" />
