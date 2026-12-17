@@ -29,7 +29,7 @@ namespace FlappyBird
 
         public string GetMedal()
         {
-            if (_highScore >= 0 && _highScore < 30)
+            if (_highScore >= 1 && _highScore < 30)
             {
                 return "Bronze";
             }
