@@ -233,10 +233,10 @@ namespace FlappyBird
             string text1 = _scoreManager.GetScore().ToString();
             Vector2 size1 = _font.MeasureString(text1);
             Vector2 pos1 = new Vector2((GraphicsDevice.Viewport.Width - size1.X) / 2f, 40);
-            string text2 = "Score " + _scoreManager.GetScore().ToString();
+            string text2 = "Score  " + _scoreManager.GetScore().ToString();
             Vector2 size2 = _font.MeasureString(text2);
             Vector2 pos2 = new Vector2((GraphicsDevice.Viewport.Width - size2.X) / 2f, 40);
-            string htext = "High Score " + _scoreManager.GetHighScore().ToString();
+            string htext = "High  Score  " + _scoreManager.GetHighScore().ToString();
             Vector2 hsize = _font.MeasureString(htext);
             Vector2 hpos = new Vector2((GraphicsDevice.Viewport.Width - hsize.X) / 2f, 80);
             string gotext = "Game    Over";
