@@ -37,6 +37,7 @@ namespace FlappyBird
         private Texture2D _readyScreen;
         private Texture2D _clickToStart;
         private Texture2D _scorePanel;
+        private Texture2D _medals;
 
         public enum GameState
         {
@@ -95,6 +96,8 @@ namespace FlappyBird
             _pipeManager = new PipeManager(_graphics, _pipeSpriteMap);
             _scoreManager = new ScoreManager(_pipeManager);
             _pipeManager.SpawnPipe(_scoreManager.GetScore());
+
+            _medals = Content.Load<Texture2D>("Medals");
         }
 
         protected override void Update(GameTime gameTime)
@@ -191,6 +194,12 @@ namespace FlappyBird
             _soundManagerDie.Play(0.5f, 0f, 0f); // volume, pitch, pan
         }
 
+        private Rectangle MedalSource(int coinLeft)
+        {
+            float scaleFactor = _medals.Width / 480f; 
+            return new Rectangle((int)((coinLeft - 27) * scaleFactor), (int)(130 * scaleFactor), (int)(108 * scaleFactor), (int)(57 * scaleFactor));
+        }
+
         protected override void Draw(GameTime gameTime)
         {
             GraphicsDevice.Clear(Color.CornflowerBlue);
@@ -271,6 +280,29 @@ namespace FlappyBird
                 _spriteBatch.DrawString(_fontGO, mtext, mpos + new Vector2(-89, 281), new Color(251, 250, 171));
                 _spriteBatch.DrawString(_fontGO, mtext, mpos + new Vector2(-89, 280), new Color(253, 114, 81));
                 //DrawOutlinedText(_spriteBatch, _fontGO, mtext, mpos + new Vector2(-89, 280), new Color(253, 114, 81), new Color(84, 56, 71), 2);
+
+                string medal = _scoreManager.GetMedal();
+
+                // The empty circle on the score panel (x, y, width, height)
+                Rectangle circle = new Rectangle(31, 380, 152, 80);
+
+                if (medal == "Gold")
+                {
+                    _spriteBatch.Draw(_medals, circle, MedalSource(39), Color.White);
+                }
+                else if (medal == "Silver")
+                {
+                    _spriteBatch.Draw(_medals, circle, MedalSource(155), Color.White);
+                }
+                else if (medal == "Bronze")
+                {
+                    _spriteBatch.Draw(_medals, circle, MedalSource(271), Color.White);
+                }
+                else if (medal == "Platinum")
+                {
+                    _spriteBatch.Draw(_medals, circle, MedalSource(387), Color.White);
+                }
+
             }
             else if (_gameState == GameState.Ready)
             {
